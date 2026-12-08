@@ -1,0 +1,12 @@
+{
+  "url": "https://raw.githubusercontent.com/googlefonts/roboto-classic/5166f3d07889bf7d3732fb72e09623d7e52f862b/OFL.txt",
+  "sha256": "061402327a96aadb0bfb694a960ed289ecd38d383e396243831ab81feb109c41",
+  "bundled_source": "pdfmake@0.2.23/build/vfs_fonts.js",
+  "upstream_commit": "cefcb06f24b4555ccfa36799b7d329d9d4f329d5",
+  "fonts": {
+    "Roboto-Regular.ttf": "ab9c18a75da1636435afd2398ffce325496644a8f258f918c92c4baf34a68625",
+    "Roboto-MediumItalic.ttf": "1b4daee5311f0bcd8e1b79d44d1d5ba675a72abb6624d2b0ed77fda1c65d77b1",
+    "Roboto-Medium.ttf": "4cb9d8a346d7d9190ef145daad9a85d58e2592043b199cdb8ed52ff535c64047",
+    "Roboto-Italic.ttf": "b9e7d02d28dd215bd1dbb164d2d75bc1bbccf754a17390efc8678feb78017577"
+  }
+}

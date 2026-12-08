@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "xmldoc_source": {
+    "url": "https://raw.githubusercontent.com/nfarina/xmldoc/e16f238f93395a5ea5fb78b1670c27fd135c4eed/xmldoc.ts",
+    "sha256": "0afb17bd67b5f56e0b66422addc1e3eda466dcf0986fd245df8afbd7ac7f69f3",
+    "file": "xmldoc.ts.txt",
+    "reason": "Original npm source map omits sourcesContent and its TypeScript source. Original gitHead source is supplied without changing executable code."
+  },
+  "base64_arraybuffer_notice": {
+    "url": "https://raw.githubusercontent.com/niklasvh/base64-arraybuffer/5339d8f0abed59c893e87116a785bf52acdc17aa/LICENSE",
+    "sha256": "f3eca6ff762533fa5a77caf954a143e48afa204668cf97dce758c45a9e006be3",
+    "file": "base64-arraybuffer-LICENSE.txt",
+    "embedded_in": "node_modules/fontkit/src/utils.js"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "openparrot-mobile-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "appium": "appium",
+    "check": "node --check mobile-smoke.mjs && node --test dependency-security.test.mjs",
+    "driver:android": "appium driver install uiautomator2@8.7.2",
+    "driver:ios": "appium driver install xcuitest@12.22.0",
+    "smoke:android": "OPENPARROT_E2E_PLATFORM=Android node mobile-smoke.mjs",
+    "smoke:ios": "OPENPARROT_E2E_PLATFORM=iOS node mobile-smoke.mjs"
+  },
+  "devDependencies": {
+    "appium": "3.9.0"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25"
+  },
+  "overrides": {
+    "@appium/support": {
+      "glob": "14.0.6"
+    },
+    "appium": {
+      "ws": "8.23.0"
+    },
+    "minimatch": "11.0.10"
+  }
+}

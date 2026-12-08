@@ -1,0 +1,11 @@
+# Deployment Release Notes
+
+## [0.9.3]
+
+- First official release
+- App pull requests start the five platform builds after their security checks pass. Successful checks then trigger a merge check for that revision.
+- Addressed a cleanup error that could mark macOS desktop and iOS simulator builds as failed.
+- The security scan log omits the stack trace from an intentionally triggered page error in a test.
+- Applied security updates to the app's HTML sanitizer, navigation library, and mobile test dependencies.
+- Fixed an intermittent failure in the desktop frontend build checks.
+- This release provides downloads for Windows, macOS, and Linux. Android and iOS distribution is paused.

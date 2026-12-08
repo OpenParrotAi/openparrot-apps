@@ -1,0 +1,2003 @@
+{
+  "schema": 1,
+  "profile": "openparrot-roboto-pdf-v1",
+  "compiler": {
+    "esbuild": "0.28.2",
+    "node_major": 24
+  },
+  "lock_sha256": "4b5d91fdead413d59e714552188dfbbc09a3ad5b840a9c7fc5e306b0c32887cf",
+  "inputs": [
+    {
+      "path": "node_modules/@noble/ciphers/esm/_polyval.js",
+      "sha256": "93b718b57b8a6739b62145e6ba82ac0be5f225ba6754d825427fef8010b142e6"
+    },
+    {
+      "path": "node_modules/@noble/ciphers/esm/aes.js",
+      "sha256": "c112ad02f2b5315f5f6d51b211c208ed29d91b4a81f9a99ccfc35b043de5c4fc"
+    },
+    {
+      "path": "node_modules/@noble/ciphers/esm/utils.js",
+      "sha256": "306e36d8c59519a289756f5775e2fc2faed9b02b6b60029a7c8e3e943522e441"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/_md.js",
+      "sha256": "cefb1557e7715cb2117c83f82ef3e3175c7e0391c80bd5795b2d4effc45fc582"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/_u64.js",
+      "sha256": "e48c0cfc10810439a4807b46db136ce603a3fa09b62584f513ef2f3ca496af54"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/crypto.js",
+      "sha256": "9211d026c5d21e60e0126dd6f01150d87da5ba7261b8f468215c1264372ff5a5"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/sha2.js",
+      "sha256": "e729088b82e5450bff54c3a0013582aa42e1fe8f58dd31f5967f6ebe34c52299"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/sha256.js",
+      "sha256": "895f164acd980084bd5026c4363d7523ea4564f634dd0cc183111d42dbbc4ead"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/utils.js",
+      "sha256": "4cf4c1e05affedcb4fd584a43d76ae1a3711e34a36e2251b90c27e33ecc74fad"
+    },
+    {
+      "path": "node_modules/base64-js/lib/b64.js",
+      "sha256": "4965d2f7e04e7986eacd077bb7398c14364375bfccc67e8a599fd29ac10c96d8"
+    },
+    {
+      "path": "node_modules/buffer/index.js",
+      "sha256": "c25853fd31addfce188b01061fe85bfe667d5fb6c7a7bbb1c83d0ddfd8627acc"
+    },
+    {
+      "path": "node_modules/buffer/node_modules/base64-js/index.js",
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182"
+    },
+    {
+      "path": "node_modules/clone/clone.js",
+      "sha256": "438bf6f1450e15555659cd67e6a63c25f04539ef73cdca98f736a7363ec017e7"
+    },
+    {
+      "path": "node_modules/events/events.js",
+      "sha256": "b6d7d26a2395a94dd1b9dc0d06e699bb50b4ec664589fd477ce7cc344e20e172"
+    },
+    {
+      "path": "node_modules/fast-deep-equal/index.js",
+      "sha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215"
+    },
+    {
+      "path": "node_modules/fflate/esm/browser.js",
+      "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1"
+    },
+    {
+      "path": "node_modules/fontkit/src/CmapProcessor.js",
+      "sha256": "75f01b15f11012aa0ce41e84f7614fd87c1260653b45ea2dd5273575aabe0b3a"
+    },
+    {
+      "path": "node_modules/fontkit/src/TTFFont.js",
+      "sha256": "e00c15435b659300450603439eb9fef428f6c9a999a8243e3b19e0065bcb7326"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATFeatureMap.js",
+      "sha256": "ce123c0b83e51d12e0383f35a7d8ac1bf1e1e3afdc2c726dd6767afbd8710896"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATLayoutEngine.js",
+      "sha256": "3e4f12e6cbfe266d26886518ab4f5b240024afd7bb1117f06b6a426ec56e0b9f"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATLookupTable.js",
+      "sha256": "484a5b421c0a7f6731265e73edb7243ad5274ddb727b1ca4f7602ec9b4b8d962"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATMorxProcessor.js",
+      "sha256": "fbd2c4d55c7f2b0f72b81d99e7d36fbc5c17db44d60eb84a85180a31ecbe5f9a"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATStateMachine.js",
+      "sha256": "dc6189803bbe903457dfb3ecb976eef5779ef21c91ac8a62df0c971d1f8b11bf"
+    },
+    {
+      "path": "node_modules/fontkit/src/base.js",
+      "sha256": "219e665171599d5b82930e27d08c048236122d7116e22f69213b9d74f587ce9d"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFCharsets.js",
+      "sha256": "10d84775bef3ea48aa5c41f9a1f172de3291e724f18b6ed43e8f33ee10893857"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFDict.js",
+      "sha256": "8c44efa1a9c160bd63dea8cf6c2d7b98e875957e0909c61ca93411ac28ad67b6"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFEncodings.js",
+      "sha256": "c6bfcbb646c8fc9fd880ebe7303f66a465ab01382aead5716917ec8e1c077200"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFFont.js",
+      "sha256": "4a9a839f5d192cff975faeea9076fcb425857fad90c957b373a24919bb988fcc"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFIndex.js",
+      "sha256": "1e603ae80584a7a5f999790f5a20dfb8d7464597b182c7748e84cd8817c7c8b2"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFOperand.js",
+      "sha256": "e852a68b982f59c3044fa64199245ca0d111c63f5a40d2b8896c5bd7acf4e2fd"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFPointer.js",
+      "sha256": "982da9ab8fc1fc8a5bd0ce9c4badc40af6da30dec4b70ae0da84623bb2d981ad"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFPrivateDict.js",
+      "sha256": "a43aa26fe69ce65b27072ad3dfd4b2e67841423782ef431e310231df54e5b49c"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFStandardStrings.js",
+      "sha256": "bad70982c18928ce6a951d697d9d1a01b698318f7eabf6ff0966066dadfcaa0b"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFTop.js",
+      "sha256": "e14254df045c03443c3aae23277f6722972e951ede1b42ecf6117501e6027e51"
+    },
+    {
+      "path": "node_modules/fontkit/src/decorators.js",
+      "sha256": "2b2b730786563629aa319ba7e3a5fbc1b2f57788629c9215a2c4f353a5a8a1d2"
+    },
+    {
+      "path": "node_modules/fontkit/src/encodings.js",
+      "sha256": "2cecef96738e825e33d02f4376840d24a4868960fd5a8c2a56137201d6042624"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/BBox.js",
+      "sha256": "8c575077bfcc3658dfbc37daffcf62bad5500ed94357fc6dc54ab18d7a858df1"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/CFFGlyph.js",
+      "sha256": "bddb472d4438f6c26d4b04597663f8f48a90a4a1a3b41c1b6c1e90e70c2640b5"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/COLRGlyph.js",
+      "sha256": "ed1bcbe5c360a91821c1f6e39d4af59f1ae79e3ccede73d70d4c82d5b90ee49e"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/Glyph.js",
+      "sha256": "0ac6365118afabb0df055e5726e1cc50b9687ccb5b3fe7033bf6b581e376c237"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/GlyphVariationProcessor.js",
+      "sha256": "f380a266a7b2c0a3ce383c68cdd91d65e906a497f166f097ab8f084eb128b85f"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/Path.js",
+      "sha256": "f465c9573862c9857ff86ead0a4f18f7b0fac81b08dab4621064d1db30c160de"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/SBIXGlyph.js",
+      "sha256": "e8de70be9a09b32969d6dc44bedfadf15cd191af004b134b665bc7de2c42727c"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/StandardNames.js",
+      "sha256": "27a74b26e95f6907d7cc5583df191367bdda6c56d1800ae32092d9534cdb5e8f"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/TTFGlyph.js",
+      "sha256": "04debb0316b462eabbace1d1cdb67f839298cd65da18f2770c3e874b380baaa1"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/TTFGlyphEncoder.js",
+      "sha256": "6f81c99a10fb1fea59f866318b839ed9783971d98f7dc4fa40341be766d4e52b"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/GlyphPosition.js",
+      "sha256": "7cb294b3b59cf9e6e3db5f0fd4095a82fdd04c5f0c574ed1703896c135cc7dbd"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/GlyphRun.js",
+      "sha256": "f3c6eb92e4cefdf17fac78855759ce037d95fc51e3a3c6fb76fe474898d3df3b"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/KernProcessor.js",
+      "sha256": "a7c56e18660f3f3cfccd333bf226325b90e7c3de654a04bc9a04e19abda74722"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/LayoutEngine.js",
+      "sha256": "8de72afb9dcedce22737ae4b960fc4501b20ccfbf58b8624b1e4d33d815bf1ed"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/Script.js",
+      "sha256": "9896370aba75d0803e7e0352191f47c46410738e26f14d545b76ff367720221c"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/UnicodeLayoutEngine.js",
+      "sha256": "95ca056848ad291a4136a8caea051324705ddba03bf8dcdb9c25134e83791c67"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GPOSProcessor.js",
+      "sha256": "fac2805a704ade02f42994a3e0fed5de016a47cb2de53c7fb2013229b7546a17"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GSUBProcessor.js",
+      "sha256": "11291caf13c2c52abe9e6a80a1700c084c400096a7d04281db55827c04ef1587"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GlyphInfo.js",
+      "sha256": "506c714aea33a2f721de03160eee632c77df9301b36c9a4d931a27bb00983b08"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GlyphIterator.js",
+      "sha256": "3f1b528a8fa3ed1a55ef664808f6a4bf2cc9271969ab461697e2b8a338a19b4e"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/OTLayoutEngine.js",
+      "sha256": "0f5a14dc7334ded001395211a5a94dd9ba8f64cf62efffbe16eb9ebc893c3b96"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/OTProcessor.js",
+      "sha256": "2c0d2668b6517e6a6778fe932823488de70d695ab41fc9ccae6d20704de0ee9c"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/ShapingPlan.js",
+      "sha256": "5ab659b8ad97ae0167a11093ba90d664c6301b1012cad2e51c02e66ffbf45476"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/shapers/DefaultShaper.js",
+      "sha256": "4602f63be1ffae0e027da21243a0ae2c797cb7b42e41d9b397b3e67f6219122b"
+    },
+    {
+      "path": "node_modules/fontkit/src/subset/CFFSubset.js",
+      "sha256": "cd922643365275b7a9978bf7f0b022a1f778e8b85255c3ffbfa1088b4bf2e6c0"
+    },
+    {
+      "path": "node_modules/fontkit/src/subset/Subset.js",
+      "sha256": "64303cb9e9067d62367441e66dfa9cd292f612917625d8ab175141482705b6f0"
+    },
+    {
+      "path": "node_modules/fontkit/src/subset/TTFSubset.js",
+      "sha256": "7fcd8f24c1e7b09a5588a831ddfc13e656fec3751a58916c381860ba12740305"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/BASE.js",
+      "sha256": "da6dd83581f2d6b39c3add7b336e5b25b28d005f1ec2b9b52471fc19d76f4993"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/COLR.js",
+      "sha256": "e3482a201d85a6183dc856e84c73eb331f5c4bb88b8cd6ad20145d857b784f1d"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/CPAL.js",
+      "sha256": "2ea80304e3b033b515df89771bb9e24fa15671b599b50370dcd30680aba98d21"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/DSIG.js",
+      "sha256": "2ee406358b15378d5360e094023a2e77c62957aeb1945bab0669fba871030128"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/EBDT.js",
+      "sha256": "41cb7631de8cb3fe75185af813e4e72130d0b05e9c26a340af75856d13bfe186"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/EBLC.js",
+      "sha256": "989477d539103b3405861e7138e45513f1d0b79552300c18f6440dd9d6d72efb"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/GDEF.js",
+      "sha256": "4478b5777d937ec9f9b9d71ff613c56b70e4a1c082b2e2aea23e9392449913be"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/GPOS.js",
+      "sha256": "b5d6a9c482ad78c02d0afdace958ee7c60b89d54915bdec499e932a0cba35506"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/GSUB.js",
+      "sha256": "71c8e7454f6fe08d3abefbaeef5d3e73215d0eca29a564e9031f6ef5e4d628ed"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/HVAR.js",
+      "sha256": "bf8d6dd1df6cd6b78e3a64363c67c9da93363209b3785e84a89d1fcd541a6f88"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/JSTF.js",
+      "sha256": "6c4deb152c01567fdb27800e28210123c4e6ea6eda3bb951818d92beb85e663d"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/LTSH.js",
+      "sha256": "d27bbe072874ed30e4af6441e157542e79fa0508c8a5f2b977a4fa2627756117"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/OS2.js",
+      "sha256": "ef68bc11d8db0bc46954a2af0baeb604c944bd5a14fa8a200fd243ced1a396be"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/PCLT.js",
+      "sha256": "b1a3d9df9f365ec27dcb8834f0f617b6578795a5bd918951e4e01b99c5f0aa68"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/VDMX.js",
+      "sha256": "6b57f2263d855da8e53298e91ee9940bd9517b43ba8fcccab9e7720815f33f94"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/VORG.js",
+      "sha256": "8f2fe28ef22fa65290904b2ea16343f6c1571680efaba07154515e63e16dc1e1"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/aat.js",
+      "sha256": "0745f365032f6eedcb9302a692e8dbe5b4bbd4dfc3fcfc02e77176bbc2738364"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/avar.js",
+      "sha256": "1771fa2ff3a46731dce1de719cf35d6e0e14b0f9541c349a4a865999bbc7113c"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/bsln.js",
+      "sha256": "7cf35923381f019d744d72f25619e9e00696a622395e8bda948f4e0488ad1317"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/cmap.js",
+      "sha256": "f36b41fefb8c3713e4cbc27c8322ae78ac6b54d2cfaa303b10ce207b0a184a36"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/cvt.js",
+      "sha256": "6bba26f5429252669df49b54384741005d8b3cd6bec5262d9d487ddce34342c4"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/directory.js",
+      "sha256": "0801f3515bd9b3dde529ae689bf4f54cdfeeefb6de24075c810cccf68129d007"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/feat.js",
+      "sha256": "312ae6f96cc27f189d545b279eb62fbd87b27739085f50ddb04960b70c6e8253"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/fpgm.js",
+      "sha256": "f206c67095186be161a203b5961935e65811b397d9353fe82ecadb42c633d736"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/fvar.js",
+      "sha256": "6ed69eec0e3a82a900d775ff3593221b9b2b1c95c3a16845877561032734b029"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/gasp.js",
+      "sha256": "2b4198d267220bc4a6ee8fa03f679f9f62957e6e95cce409188f807a5bd136c9"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/glyf.js",
+      "sha256": "6a360327c086c36f1b5d735e1fb5d3e7c424e0bd4a91667a799640fba58a76a9"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/gvar.js",
+      "sha256": "40014d3eff8a0f72678c2336c73628f631eff85d717fb448f429857ead7d7d85"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/hdmx.js",
+      "sha256": "c61dadce5b12a8c6ab268c7ba45a2a7fb8076394aac6c092b590f59de772ab4e"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/head.js",
+      "sha256": "fb0b3669ac49769ac25c372c663f45f8b3a9239ab449120b8dc1862b0e5a048a"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/hhea.js",
+      "sha256": "18c9e6979cef510e18f4092661aae6db9c549049b28c0bfca27433e8e0c8ac2e"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/hmtx.js",
+      "sha256": "c379dac2401ac188a9eec469523dd2dd2539758bca87b8a33ee5e0ed844e54ff"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/index.js",
+      "sha256": "a029c0cbb9756022cc406568105dccca972315deb2cc0cdf9acd751ecdc95efc"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/just.js",
+      "sha256": "a2f36cc6809869d59436c7b80f9fc583d801a5e4aff889e335d0fa056377e9ea"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/kern.js",
+      "sha256": "91ac1bdc17c3888ece6093afd3086c3cb186fa4afab4e8787c4b4b99c972da91"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/loca.js",
+      "sha256": "2c2dee624d2023fb0b4ec3b65d9eaa66a97a06b0113f38f0bd2fa6d105df910a"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/maxp.js",
+      "sha256": "f3cdb385ec2756f32fd0e425927e378d4e892099372ea6eba0caa8a2fed1b5a6"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/morx.js",
+      "sha256": "7e56c32ca01fc1f72396ced727e53488b91e2edec3087c613dea39cd0bf0c619"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/name.js",
+      "sha256": "09ecfc5ff3145925d351f6e5efedfa096f20917c8314d361ac2a985263de1f0a"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/opbd.js",
+      "sha256": "dbbb1a10de4f86b832ed51bcd33d126f62c05dc149b646dff822ba41990de009"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/opentype.js",
+      "sha256": "3fbfc94ebeb529bdc836b8fa3d2608ec8f3a0023637a0da668a34739180c63fd"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/post.js",
+      "sha256": "8ae6f75da5dc32ae645eb8cec72dc289d7bde92c3e9364bc464e113e6bfd52f0"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/prep.js",
+      "sha256": "edb6fadb25611a1a304cbc9ecf11f75a8401d36cd2d528855476dad3f250cfc0"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/sbix.js",
+      "sha256": "1c73a272d3c3174be794ee9137a156bca5a2d85eda6b8d31ea5ab21490c9a613"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/variations.js",
+      "sha256": "8ea7c8572be40e85eb5d6d2201655bc32c51e2eb5d8cb9eeee65c5aeec167362"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/vhea.js",
+      "sha256": "0c806e9fc941dadfc68e3b2bf1a07ec21d11caf7e1629af210a270f545193671"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/vmtx.js",
+      "sha256": "5227469395c379de4dcb6294627d6d1cbf566e81bf255487ed5053071722d170"
+    },
+    {
+      "path": "node_modules/fontkit/src/utils.js",
+      "sha256": "3924250ad3044efdb5f0d3c07b8061a95b4ffea99b024b66ff4dcf643d824aef"
+    },
+    {
+      "path": "node_modules/ieee754/index.js",
+      "sha256": "fe3e2b20c1ebb57c3b390c8f685ad1e04e6f493517fa7e432f4351bb77a1a4d0"
+    },
+    {
+      "path": "node_modules/linebreak/dist/module.mjs",
+      "sha256": "3c5035db912272c68f2ea68296c006e7fd6854a4ab1fbba9d233e16de23badd8"
+    },
+    {
+      "path": "node_modules/pdfkit/js/pdfkit.browser.mjs",
+      "sha256": "797d954a516c57cf4ee8352e17611991ecc2e2799e7e4ac09434ea5ca75423fe"
+    },
+    {
+      "path": "node_modules/pdfmake/src/3rd-party/svg-to-pdfkit.js",
+      "sha256": "f8c3576736d22b1bcf55e907d87091aadbdac1a6012da2aa46b7a5702e539d02"
+    },
+    {
+      "path": "node_modules/pdfmake/src/3rd-party/svg-to-pdfkit/source.js",
+      "sha256": "bf6cd807cf5e37ecf8f5bc5d803ab7cb30d7af5a0e5f7f81bbbc632a7751909c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/DocMeasure.js",
+      "sha256": "749552a839fd89ec6a658adc010c731287184ffa8b001d6855afb0c0eab3896f"
+    },
+    {
+      "path": "node_modules/pdfmake/src/DocPreprocessor.js",
+      "sha256": "a7c613bef4902ab3b7d2122be64e7dcbe8125f0edf37b6a2ca990850a7f55b28"
+    },
+    {
+      "path": "node_modules/pdfmake/src/DocumentContext.js",
+      "sha256": "6cab2fc44fd3cd85be05e32876bc0d11d2240383da04f6a87805ec18a3a41b37"
+    },
+    {
+      "path": "node_modules/pdfmake/src/ElementWriter.js",
+      "sha256": "0faf9e2e53b9711f125abf60d8b488d8f5090008bb2e820c3ad5428c823d4982"
+    },
+    {
+      "path": "node_modules/pdfmake/src/LayoutBuilder.js",
+      "sha256": "2c2538581f34e35f450a3a3697f31bd4ef9af87794f869ce7d688ae4a6eeacd8"
+    },
+    {
+      "path": "node_modules/pdfmake/src/Line.js",
+      "sha256": "187ec5dca29cb3ddcd3fb7e34e53432a4a91293a94da61dbffa5ad675463b796"
+    },
+    {
+      "path": "node_modules/pdfmake/src/OutputDocument.js",
+      "sha256": "b9181a81365ca93747fb30cdca16f93ed061173d057571b3530c0cb86458f877"
+    },
+    {
+      "path": "node_modules/pdfmake/src/PDFDocument.js",
+      "sha256": "b15a1c6993fd94107640c63b92e6f6b84d76d239e5d492481f81be8371750efb"
+    },
+    {
+      "path": "node_modules/pdfmake/src/PageElementWriter.js",
+      "sha256": "03e0736df9c783329d3d52799e67e7ee96075a3ed21cfbb9c8e52b8aadd2a95d"
+    },
+    {
+      "path": "node_modules/pdfmake/src/PageSize.js",
+      "sha256": "7baec342ce5d34458a8099ef9a223be0ca53c52a8f7eca6252e27562a093e55b"
+    },
+    {
+      "path": "node_modules/pdfmake/src/Printer.js",
+      "sha256": "1c460e28cc19d16c314dabfc867f85e4ca38198232d906a87849b16fa8c225aa"
+    },
+    {
+      "path": "node_modules/pdfmake/src/Renderer.js",
+      "sha256": "930867878900a918e549db9e526c78072f74a7ba1f031e7d108105806117c5ff"
+    },
+    {
+      "path": "node_modules/pdfmake/src/SVGMeasure.js",
+      "sha256": "c4a1b1f5c16175f5bb1c961a12583ce13e6bcc082c443ce82aaa4aa702aafa96"
+    },
+    {
+      "path": "node_modules/pdfmake/src/StyleContextStack.js",
+      "sha256": "08b33dbddd31221cfbfa3be7ee14f60ba7eae2b2cc1828f3d165523292822beb"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TableProcessor.js",
+      "sha256": "196138d87c1fefe908dff68d4ec540b895c3e7e1047d01f286c8537555a74891"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TextBreaker.js",
+      "sha256": "e3623700c8e2cc0483c1baa523012837c11c79fc67791e56316781c62c1adc1e"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TextDecorator.js",
+      "sha256": "f568e280e3d95c44d2a10206a58096d3eafd4f67378e3983d73be8956103930c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TextInlines.js",
+      "sha256": "8ed1dfa4aa390d2935ac5c78da7d9720e4b73fbfee72b524bf5a02930ebe0ef6"
+    },
+    {
+      "path": "node_modules/pdfmake/src/URLResolver.js",
+      "sha256": "f2e7be32ae88275a521eeb7a089e4530344d715421639768f2afbb8e236be1e9"
+    },
+    {
+      "path": "node_modules/pdfmake/src/base.js",
+      "sha256": "b8a9dd8f3f131caa0391906b89d7af8d1e97c045cea4a18ed65c640b9c74f08b"
+    },
+    {
+      "path": "node_modules/pdfmake/src/columnCalculator.js",
+      "sha256": "0e81a5119ccbceef59f123ca173541ffa7ec033dc67e5ce92c35041f1bc2f05c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/helpers/node.js",
+      "sha256": "565c93a8361c6ab1b8a48a64cc44d7f838cddcde768905784bb27916eb35b8fd"
+    },
+    {
+      "path": "node_modules/pdfmake/src/helpers/tools.js",
+      "sha256": "df8459f7c8bee3d569018d5c89e40cd4a25ace0aed72175cb3bab375bba17e6f"
+    },
+    {
+      "path": "node_modules/pdfmake/src/helpers/variableType.js",
+      "sha256": "4538721d3b4e6736ab904c4fe0ea4318a59cc878f52646e84568e4390ae89c38"
+    },
+    {
+      "path": "node_modules/pdfmake/src/qrEnc.js",
+      "sha256": "7317af8a593656edfc4e8793a3effa6bb229178742de191597ac2639c7134ebc"
+    },
+    {
+      "path": "node_modules/pdfmake/src/standardPageSizes.js",
+      "sha256": "25b05dbd61c3e3183f91f71431bd3590bce974cac045e8197a954b51bcf49932"
+    },
+    {
+      "path": "node_modules/pdfmake/src/tableLayouts.js",
+      "sha256": "64acc0a02b42f544e0298680be15099e73c01c2c6391e292ab99ef156cfdc27c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/virtual-fs.js",
+      "sha256": "bddfb7f9bbecdf5944b51cad001314daf2f4a5d8fb1d806478e6adad95c5230f"
+    },
+    {
+      "path": "node_modules/png-js/lib/png-js.browser.js",
+      "sha256": "3b41dd118a64c74ece7dd0b3a0ec2139f6f9628d6f38b3a3011dcb75cd5dac1e"
+    },
+    {
+      "path": "node_modules/restructure/index.js",
+      "sha256": "5bb1d7925af6c38233057df9a02925e5109bd956908cf8f17eb5fd9ec43c1a3a"
+    },
+    {
+      "path": "node_modules/restructure/src/Array.js",
+      "sha256": "75359c9a58ef3da4835738d44dc5112a3c6c5e6e3e921ed9eceb80d8071ce4fe"
+    },
+    {
+      "path": "node_modules/restructure/src/Base.js",
+      "sha256": "9078b6bfe12f9683b9b870c0aa2e6256b016162141dbdc2d7da8a821c563f9ca"
+    },
+    {
+      "path": "node_modules/restructure/src/Bitfield.js",
+      "sha256": "62476af83511401e91d56a54514e563009d33169e360b44db7c4b43607d9243a"
+    },
+    {
+      "path": "node_modules/restructure/src/Boolean.js",
+      "sha256": "d3c05f25d22d9d9575509468d15d068519eeba2a9da38de00ef32be22fae94be"
+    },
+    {
+      "path": "node_modules/restructure/src/Buffer.js",
+      "sha256": "b615b4a3afddde7dc3188cd1b7ec4603dbcd3ea5df604406cfb13e658d492a3b"
+    },
+    {
+      "path": "node_modules/restructure/src/DecodeStream.js",
+      "sha256": "db7375e0355e4fe7d2e5e2c1847c5008f920ad923812d04f92f2fdb630737fae"
+    },
+    {
+      "path": "node_modules/restructure/src/EncodeStream.js",
+      "sha256": "dc26be38cecc46ef2f72c2212aa68fb32d56a2c3fd7e743232d3c41aaef8d2f6"
+    },
+    {
+      "path": "node_modules/restructure/src/Enum.js",
+      "sha256": "5da405880796277d87a0d14ccda25cdb25f8400c4cb54cbf62406186b44d4537"
+    },
+    {
+      "path": "node_modules/restructure/src/LazyArray.js",
+      "sha256": "4956bfd5eba201bbd88a85218cfbeb26d1d82d1a32354ff6ac86e67388773010"
+    },
+    {
+      "path": "node_modules/restructure/src/Number.js",
+      "sha256": "b7ed7a239bf61f19a400274dbed572c2d0d3605b02cca66e704ee1d4d328bcd4"
+    },
+    {
+      "path": "node_modules/restructure/src/Optional.js",
+      "sha256": "be65364119f2afb12d7f314922733d58b29b874e94db3b4e784a18f74d8ed71a"
+    },
+    {
+      "path": "node_modules/restructure/src/Pointer.js",
+      "sha256": "4dbe247fae66adf3656e79d616d11e972382411070410f0f4f094b60cdc9d676"
+    },
+    {
+      "path": "node_modules/restructure/src/Reserved.js",
+      "sha256": "8e4a860ab61154ac3311edff32ed7d67d0f0803f6727906e0c0360696a6d8f87"
+    },
+    {
+      "path": "node_modules/restructure/src/String.js",
+      "sha256": "5582ad7e7d1cb02a9174d9ba99771fbcf171fc643133c40a2a0ca5ec1e4f4297"
+    },
+    {
+      "path": "node_modules/restructure/src/Struct.js",
+      "sha256": "364117e34a8dad0c596eb7f1f7d82bb745d1cc819b9f625c6d77c442a357f57f"
+    },
+    {
+      "path": "node_modules/restructure/src/VersionedStruct.js",
+      "sha256": "6b3a2cb2aaac605baf9946c407e619db7b209e9b08333264d780b905f2561166"
+    },
+    {
+      "path": "node_modules/restructure/src/utils.js",
+      "sha256": "08097b546226a78ea66ca6f9df9653d1d84111972443f57c1e344f2c0a1631a7"
+    },
+    {
+      "path": "node_modules/sax/lib/sax.js",
+      "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+    },
+    {
+      "path": "node_modules/tiny-inflate/index.js",
+      "sha256": "203ccaa89e30ec4d6f9467a91758b0f55597424a817ea2107510bbadaab1b90d"
+    },
+    {
+      "path": "node_modules/unicode-properties/dist/module.mjs",
+      "sha256": "8dfea433ad53c406cead875b11fcb5ed6966677d550c4dcb91fac723f539ec64"
+    },
+    {
+      "path": "node_modules/unicode-properties/node_modules/base64-js/index.js",
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182"
+    },
+    {
+      "path": "node_modules/unicode-trie/index.js",
+      "sha256": "f91bee244cdd4622152ab582210b7586f1552e12c3b53d2c7d4240af4f161e99"
+    },
+    {
+      "path": "node_modules/unicode-trie/swap.js",
+      "sha256": "396e7304db6c698496668e7e872a6a68e5ce4bcaeef3c8af818dedb6bb4bb76c"
+    },
+    {
+      "path": "node_modules/xmldoc/dist/xmldoc.js",
+      "sha256": "30d368c2941a2916cc58600909322cadc5fd726c5586b0ffaa62b2baa9453474"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/buffer.mjs",
+      "sha256": "f46b45225316755f259a9f922375119d2788b122add8f8afd47fab760083506e"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/empty-stream.mjs",
+      "sha256": "23a808325c7790c7632c53f09f597bd95a00484b69a9f8976b7b475816ba7ed3"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/entry.mjs",
+      "sha256": "c51531cba3e0abc9ebac1bf1571059ebdef4db729e785fadcd42fb8d9babfe19"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/font-profile.json",
+      "sha256": "78ba36daee26f7a4d084a9fa84a58e51464c6b67a7b2187c58e8238257f915bc"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/fontkit.mjs",
+      "sha256": "434da05b5b590fd2b29c5d6a9b3b6e50eeb81adf6436c60fbf28788469163749"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/shapers.mjs",
+      "sha256": "a3c9e54ceb77514fd7bade5f34e652ea6654848fd9457656267158a1a8e9c121"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/build.mjs",
+      "sha256": "dfddc4abd3b9de22b5d7ef4eac1034d7e4a41388b699bf88eb9c77c06e3d27f2"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/runtime.d.mts",
+      "sha256": "6dee9bdd11f9ebc4bd3b5acdae05c20af2eacd7692b336971c920bc4f9e692bb"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/upstream/sources.json",
+      "sha256": "bc36f965a3b43ab41375c4700da16a212c1e531132cdafe39517a07501545542"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/upstream/xmldoc.ts.txt",
+      "sha256": "0afb17bd67b5f56e0b66422addc1e3eda466dcf0986fd245df8afbd7ac7f69f3"
+    }
+  ],
+  "packages": [
+    {
+      "path": "node_modules/@noble/ciphers",
+      "name": "@noble/ciphers",
+      "version": "1.3.0",
+      "integrity": "sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw=="
+    },
+    {
+      "path": "node_modules/@noble/hashes",
+      "name": "@noble/hashes",
+      "version": "1.8.0",
+      "integrity": "sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A=="
+    },
+    {
+      "path": "node_modules/base64-js",
+      "name": "base64-js",
+      "version": "0.0.8",
+      "integrity": "sha512-3XSA2cR/h/73EzlXXdU6YNycmYI7+kicTxks4eJg2g39biHR84slg2+des+p7iHYhbRg/udIS4TD53WabcOUkw=="
+    },
+    {
+      "path": "node_modules/buffer",
+      "name": "buffer",
+      "version": "6.0.3",
+      "integrity": "sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA=="
+    },
+    {
+      "path": "node_modules/buffer/node_modules/base64-js",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="
+    },
+    {
+      "path": "node_modules/clone",
+      "name": "clone",
+      "version": "2.1.2",
+      "integrity": "sha512-3Pe/CF1Nn94hyhIYpjtiLhdCoEoz0DqQ+988E9gmeEdQZlojxnOb74wctFyuwWQHzqyf9X7C7MG8juUpqBJT8w=="
+    },
+    {
+      "path": "node_modules/events",
+      "name": "events",
+      "version": "3.3.0",
+      "integrity": "sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q=="
+    },
+    {
+      "path": "node_modules/fast-deep-equal",
+      "name": "fast-deep-equal",
+      "version": "3.1.3",
+      "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q=="
+    },
+    {
+      "path": "node_modules/fflate",
+      "name": "fflate",
+      "version": "0.8.3",
+      "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA=="
+    },
+    {
+      "path": "node_modules/fontkit",
+      "name": "fontkit",
+      "version": "2.0.4",
+      "integrity": "sha512-syetQadaUEDNdxdugga9CpEYVaQIxOwk7GlwZWWZ19//qW4zE5bknOKeMBDYAASwnpaSHKJITRLMF9m1fp3s6g=="
+    },
+    {
+      "path": "node_modules/ieee754",
+      "name": "ieee754",
+      "version": "1.2.1",
+      "integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA=="
+    },
+    {
+      "path": "node_modules/linebreak",
+      "name": "linebreak",
+      "version": "1.1.0",
+      "integrity": "sha512-MHp03UImeVhB7XZtjd0E4n6+3xr5Dq/9xI/5FptGk5FrbDR3zagPa2DS6U8ks/3HjbKWG9Q1M2ufOzxV2qLYSQ=="
+    },
+    {
+      "path": "node_modules/pdfkit",
+      "name": "pdfkit",
+      "version": "0.20.2",
+      "integrity": "sha512-Q/w03ICAQyXfHNfTsg1udp0ADerdBN0s7a6XSPL7J7Ro6ABnafoBOCDBstIO9U02mvzHEV8HrvFIw5iV5ejIRA=="
+    },
+    {
+      "path": "node_modules/pdfmake",
+      "name": "pdfmake",
+      "version": "0.3.13",
+      "integrity": "sha512-Am2dbb5SuDwnpx1oNlCgZou91p9SMsyUs7Dws+yF6MmZbycfItt53MbyqdVUhFg6fWL3sWwu2acsJV7lzoRLlg=="
+    },
+    {
+      "path": "node_modules/png-js",
+      "name": "png-js",
+      "version": "2.0.0",
+      "integrity": "sha512-GdzJuUMc6ZSpxFJWVxtOH1bzYHym+TOnveqUjb+VJIbZWbZzyiRGFiKhbiielfpYbgMlhHVhsJ0FTazfuRFkMA=="
+    },
+    {
+      "path": "node_modules/restructure",
+      "name": "restructure",
+      "version": "3.0.2",
+      "integrity": "sha512-gSfoiOEA0VPE6Tukkrr7I0RBdE0s7H1eFCDBk05l1KIQT1UIKNc5JZy6jdyW6eYH3aR3g5b3PuL77rq0hvwtAw=="
+    },
+    {
+      "path": "node_modules/sax",
+      "name": "sax",
+      "version": "1.6.1",
+      "integrity": "sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q=="
+    },
+    {
+      "path": "node_modules/tiny-inflate",
+      "name": "tiny-inflate",
+      "version": "1.0.3",
+      "integrity": "sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw=="
+    },
+    {
+      "path": "node_modules/unicode-properties",
+      "name": "unicode-properties",
+      "version": "1.4.1",
+      "integrity": "sha512-CLjCCLQ6UuMxWnbIylkisbRj31qxHPAurvena/0iwSVbQ2G1VY5/HjV0IRabOEbDHlzZlRdCrD4NhB0JtU40Pg=="
+    },
+    {
+      "path": "node_modules/unicode-properties/node_modules/base64-js",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="
+    },
+    {
+      "path": "node_modules/unicode-trie",
+      "name": "unicode-trie",
+      "version": "2.0.0",
+      "integrity": "sha512-x7bc76x0bm4prf1VLg79uhAzKw8DVboClSN5VxJuQ+LKDOVEW9CdH+VY7SP+vX7xCYQqzzgQpFqz15zeLvAtZQ=="
+    },
+    {
+      "path": "node_modules/xmldoc",
+      "name": "xmldoc",
+      "version": "2.0.3",
+      "integrity": "sha512-6gRk4NY/Jvg67xn7OzJuxLRsGgiXBaPUQplVJ/9l99uIugxh4FTOewYz5ic8WScj7Xx/2WvhENiQKwkK9RpE4w=="
+    }
+  ],
+  "transformations": [
+    {
+      "path": "node_modules/fontkit/src/CmapProcessor.js",
+      "operation": "remove-unused-encodingExists-import",
+      "before_sha256": "75f01b15f11012aa0ce41e84f7614fd87c1260653b45ea2dd5273575aabe0b3a",
+      "after_sha256": "d0a76cda8586b98c804c184811ec4a6b03c93288724d8b3bc99b1f4041220721"
+    }
+  ],
+  "upstream_maps": [
+    {
+      "path": "node_modules/@noble/ciphers/esm/_polyval.js.map",
+      "sha256": "53bcd11a9e1ccec33accf4559dca2ba67305f4d588f54ed1d4088a4962a529ac"
+    },
+    {
+      "path": "node_modules/@noble/ciphers/esm/aes.js.map",
+      "sha256": "cbdaf5e3a1cb406485638c4d14b1b12814dba14ce624bb113256997fd0a2858b"
+    },
+    {
+      "path": "node_modules/@noble/ciphers/esm/utils.js.map",
+      "sha256": "4555076d8af81d3574bb984af47b14c52cfd1652730b1957b008273918de1823"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/_md.js.map",
+      "sha256": "87a06c724f4162dd85d6e85c8c795a57a2c596e8fd1d84ff2011543d12e835d6"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/_u64.js.map",
+      "sha256": "707653936fc1861ace16aff240cdf6a09ff96f58d8d5d19b4cce1b300442b2a8"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/crypto.js.map",
+      "sha256": "795aa32a8114abace8c85e50f785310ae74d33bd41977ce05c139456cc5e421a"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/sha2.js.map",
+      "sha256": "ca00559793804ba1bacfa99a8cb3b56cff1f23787054b03e8ff7fa97c62b2093"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/sha256.js.map",
+      "sha256": "55d7c2fda7569bcd1e8669d4ad555acb17407bc7aa64c7f6d03e24f2df9475f4"
+    },
+    {
+      "path": "node_modules/@noble/hashes/esm/utils.js.map",
+      "sha256": "342ace8f9cbafc6881cbb4dc6d7308a89d1c468d23136ea03a3aecf193d7965b"
+    },
+    {
+      "path": "node_modules/linebreak/dist/module.mjs.map",
+      "sha256": "3a5d18d080d0f401bfe7b05fe0fb325d233e39aa273721f712c150b633b4f27e"
+    },
+    {
+      "path": "node_modules/pdfkit/js/pdfkit.browser.mjs.map",
+      "sha256": "4d3bd1849034d304d85e67eee9a437ed9eb3cea4121d9d14ecd12e8f30341d31"
+    },
+    {
+      "path": "node_modules/unicode-properties/dist/module.mjs.map",
+      "sha256": "4d99c2bf2799b2476aa7333edb9ece3c70247e2f2f6a02d3d81466800545d1e1"
+    },
+    {
+      "path": "node_modules/xmldoc/dist/xmldoc.js.map",
+      "sha256": "85efc27e54348840c57d2470342c79627b3ca3b9ffdaa777ef0756e65a3731e8"
+    }
+  ],
+  "mapped_sources": [
+    {
+      "path": "node_modules/buffer/node_modules/base64-js/index.js",
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182"
+    },
+    {
+      "path": "node_modules/ieee754/index.js",
+      "sha256": "fe3e2b20c1ebb57c3b390c8f685ad1e04e6f493517fa7e432f4351bb77a1a4d0"
+    },
+    {
+      "path": "node_modules/buffer/index.js",
+      "sha256": "c25853fd31addfce188b01061fe85bfe667d5fb6c7a7bbb1c83d0ddfd8627acc"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/buffer.mjs",
+      "sha256": "f46b45225316755f259a9f922375119d2788b122add8f8afd47fab760083506e"
+    },
+    {
+      "path": "node_modules/fast-deep-equal/index.js",
+      "sha256": "eb469e206280321a3878f2335ec98aa2104a155079d8ed83a23029098dccd215"
+    },
+    {
+      "path": "node_modules/unicode-properties/node_modules/base64-js/index.js",
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182"
+    },
+    {
+      "path": "node_modules/tiny-inflate/index.js",
+      "sha256": "203ccaa89e30ec4d6f9467a91758b0f55597424a817ea2107510bbadaab1b90d"
+    },
+    {
+      "path": "node_modules/unicode-trie/swap.js",
+      "sha256": "396e7304db6c698496668e7e872a6a68e5ce4bcaeef3c8af818dedb6bb4bb76c"
+    },
+    {
+      "path": "node_modules/unicode-trie/index.js",
+      "sha256": "f91bee244cdd4622152ab582210b7586f1552e12c3b53d2c7d4240af4f161e99"
+    },
+    {
+      "path": "node_modules/clone/clone.js",
+      "sha256": "438bf6f1450e15555659cd67e6a63c25f04539ef73cdca98f736a7363ec017e7"
+    },
+    {
+      "path": "node_modules/base64-js/lib/b64.js",
+      "sha256": "4965d2f7e04e7986eacd077bb7398c14364375bfccc67e8a599fd29ac10c96d8"
+    },
+    {
+      "path": "node_modules/events/events.js",
+      "sha256": "b6d7d26a2395a94dd1b9dc0d06e699bb50b4ec664589fd477ce7cc344e20e172"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/empty-stream.mjs",
+      "sha256": "23a808325c7790c7632c53f09f597bd95a00484b69a9f8976b7b475816ba7ed3"
+    },
+    {
+      "path": "node_modules/sax/lib/sax.js",
+      "sha256": "1cdc1270d987cb0f6ee66dd8efb01c50511aa14d17b6163bbbffb21df8cf1c06"
+    },
+    {
+      "path": "node_modules/xmldoc/xmldoc.ts",
+      "sha256": "0afb17bd67b5f56e0b66422addc1e3eda466dcf0986fd245df8afbd7ac7f69f3"
+    },
+    {
+      "path": "node_modules/pdfmake/src/3rd-party/svg-to-pdfkit/source.js",
+      "sha256": "bf6cd807cf5e37ecf8f5bc5d803ab7cb30d7af5a0e5f7f81bbbc632a7751909c"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/entry.mjs",
+      "sha256": "c51531cba3e0abc9ebac1bf1571059ebdef4db729e785fadcd42fb8d9babfe19"
+    },
+    {
+      "path": "node_modules/pdfmake/src/base.js",
+      "sha256": "b8a9dd8f3f131caa0391906b89d7af8d1e97c045cea4a18ed65c640b9c74f08b"
+    },
+    {
+      "path": "node_modules/pdfmake/src/Printer.js",
+      "sha256": "1c460e28cc19d16c314dabfc867f85e4ca38198232d906a87849b16fa8c225aa"
+    },
+    {
+      "path": "node_modules/pdfmake/src/PDFDocument.js",
+      "sha256": "b15a1c6993fd94107640c63b92e6f6b84d76d239e5d492481f81be8371750efb"
+    },
+    {
+      "path": "node_modules/@noble/hashes/src/utils.ts",
+      "sha256": "26b54059ac612785827a9b57f1532ed1efdf2ded82b5c7db62f8e8aedbb7738c"
+    },
+    {
+      "path": "node_modules/fflate/esm/browser.js",
+      "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1"
+    },
+    {
+      "path": "node_modules/@noble/ciphers/src/aes.ts",
+      "sha256": "ff4ea3b0ca88e271e2c01db7119244ef53be93754af37120ca38ff5d0ad92d52"
+    },
+    {
+      "path": "node_modules/@noble/ciphers/src/utils.ts",
+      "sha256": "a73c69fba2b1c039365c2e26f964248c1bf4f7f02c7e9d38db7793ec67d846af"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/fontkit.mjs",
+      "sha256": "434da05b5b590fd2b29c5d6a9b3b6e50eeb81adf6436c60fbf28788469163749"
+    },
+    {
+      "path": "node_modules/fontkit/src/base.js",
+      "sha256": "219e665171599d5b82930e27d08c048236122d7116e22f69213b9d74f587ce9d"
+    },
+    {
+      "path": "node_modules/restructure/index.js",
+      "sha256": "5bb1d7925af6c38233057df9a02925e5109bd956908cf8f17eb5fd9ec43c1a3a"
+    },
+    {
+      "path": "node_modules/restructure/src/EncodeStream.js",
+      "sha256": "dc26be38cecc46ef2f72c2212aa68fb32d56a2c3fd7e743232d3c41aaef8d2f6"
+    },
+    {
+      "path": "node_modules/restructure/src/DecodeStream.js",
+      "sha256": "db7375e0355e4fe7d2e5e2c1847c5008f920ad923812d04f92f2fdb630737fae"
+    },
+    {
+      "path": "node_modules/restructure/src/Array.js",
+      "sha256": "75359c9a58ef3da4835738d44dc5112a3c6c5e6e3e921ed9eceb80d8071ce4fe"
+    },
+    {
+      "path": "node_modules/restructure/src/Base.js",
+      "sha256": "9078b6bfe12f9683b9b870c0aa2e6256b016162141dbdc2d7da8a821c563f9ca"
+    },
+    {
+      "path": "node_modules/restructure/src/Number.js",
+      "sha256": "b7ed7a239bf61f19a400274dbed572c2d0d3605b02cca66e704ee1d4d328bcd4"
+    },
+    {
+      "path": "node_modules/restructure/src/utils.js",
+      "sha256": "08097b546226a78ea66ca6f9df9653d1d84111972443f57c1e344f2c0a1631a7"
+    },
+    {
+      "path": "node_modules/restructure/src/LazyArray.js",
+      "sha256": "4956bfd5eba201bbd88a85218cfbeb26d1d82d1a32354ff6ac86e67388773010"
+    },
+    {
+      "path": "node_modules/restructure/src/Bitfield.js",
+      "sha256": "62476af83511401e91d56a54514e563009d33169e360b44db7c4b43607d9243a"
+    },
+    {
+      "path": "node_modules/restructure/src/Boolean.js",
+      "sha256": "d3c05f25d22d9d9575509468d15d068519eeba2a9da38de00ef32be22fae94be"
+    },
+    {
+      "path": "node_modules/restructure/src/Buffer.js",
+      "sha256": "b615b4a3afddde7dc3188cd1b7ec4603dbcd3ea5df604406cfb13e658d492a3b"
+    },
+    {
+      "path": "node_modules/restructure/src/Enum.js",
+      "sha256": "5da405880796277d87a0d14ccda25cdb25f8400c4cb54cbf62406186b44d4537"
+    },
+    {
+      "path": "node_modules/restructure/src/Optional.js",
+      "sha256": "be65364119f2afb12d7f314922733d58b29b874e94db3b4e784a18f74d8ed71a"
+    },
+    {
+      "path": "node_modules/restructure/src/Reserved.js",
+      "sha256": "8e4a860ab61154ac3311edff32ed7d67d0f0803f6727906e0c0360696a6d8f87"
+    },
+    {
+      "path": "node_modules/restructure/src/String.js",
+      "sha256": "5582ad7e7d1cb02a9174d9ba99771fbcf171fc643133c40a2a0ca5ec1e4f4297"
+    },
+    {
+      "path": "node_modules/restructure/src/Struct.js",
+      "sha256": "364117e34a8dad0c596eb7f1f7d82bb745d1cc819b9f625c6d77c442a357f57f"
+    },
+    {
+      "path": "node_modules/restructure/src/VersionedStruct.js",
+      "sha256": "6b3a2cb2aaac605baf9946c407e619db7b209e9b08333264d780b905f2561166"
+    },
+    {
+      "path": "node_modules/restructure/src/Pointer.js",
+      "sha256": "4dbe247fae66adf3656e79d616d11e972382411070410f0f4f094b60cdc9d676"
+    },
+    {
+      "path": "node_modules/fontkit/src/TTFFont.js",
+      "sha256": "e00c15435b659300450603439eb9fef428f6c9a999a8243e3b19e0065bcb7326"
+    },
+    {
+      "path": "node_modules/fontkit/src/decorators.js",
+      "sha256": "2b2b730786563629aa319ba7e3a5fbc1b2f57788629c9215a2c4f353a5a8a1d2"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/directory.js",
+      "sha256": "0801f3515bd9b3dde529ae689bf4f54cdfeeefb6de24075c810cccf68129d007"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/index.js",
+      "sha256": "a029c0cbb9756022cc406568105dccca972315deb2cc0cdf9acd751ecdc95efc"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/cmap.js",
+      "sha256": "f36b41fefb8c3713e4cbc27c8322ae78ac6b54d2cfaa303b10ce207b0a184a36"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/head.js",
+      "sha256": "fb0b3669ac49769ac25c372c663f45f8b3a9239ab449120b8dc1862b0e5a048a"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/hhea.js",
+      "sha256": "18c9e6979cef510e18f4092661aae6db9c549049b28c0bfca27433e8e0c8ac2e"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/hmtx.js",
+      "sha256": "c379dac2401ac188a9eec469523dd2dd2539758bca87b8a33ee5e0ed844e54ff"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/maxp.js",
+      "sha256": "f3cdb385ec2756f32fd0e425927e378d4e892099372ea6eba0caa8a2fed1b5a6"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/name.js",
+      "sha256": "09ecfc5ff3145925d351f6e5efedfa096f20917c8314d361ac2a985263de1f0a"
+    },
+    {
+      "path": "node_modules/fontkit/src/encodings.js",
+      "sha256": "2cecef96738e825e33d02f4376840d24a4868960fd5a8c2a56137201d6042624"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/OS2.js",
+      "sha256": "ef68bc11d8db0bc46954a2af0baeb604c944bd5a14fa8a200fd243ced1a396be"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/post.js",
+      "sha256": "8ae6f75da5dc32ae645eb8cec72dc289d7bde92c3e9364bc464e113e6bfd52f0"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/cvt.js",
+      "sha256": "6bba26f5429252669df49b54384741005d8b3cd6bec5262d9d487ddce34342c4"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/fpgm.js",
+      "sha256": "f206c67095186be161a203b5961935e65811b397d9353fe82ecadb42c633d736"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/loca.js",
+      "sha256": "2c2dee624d2023fb0b4ec3b65d9eaa66a97a06b0113f38f0bd2fa6d105df910a"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/prep.js",
+      "sha256": "edb6fadb25611a1a304cbc9ecf11f75a8401d36cd2d528855476dad3f250cfc0"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/glyf.js",
+      "sha256": "6a360327c086c36f1b5d735e1fb5d3e7c424e0bd4a91667a799640fba58a76a9"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFFont.js",
+      "sha256": "4a9a839f5d192cff975faeea9076fcb425857fad90c957b373a24919bb988fcc"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFTop.js",
+      "sha256": "e14254df045c03443c3aae23277f6722972e951ede1b42ecf6117501e6027e51"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFDict.js",
+      "sha256": "8c44efa1a9c160bd63dea8cf6c2d7b98e875957e0909c61ca93411ac28ad67b6"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFOperand.js",
+      "sha256": "e852a68b982f59c3044fa64199245ca0d111c63f5a40d2b8896c5bd7acf4e2fd"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFIndex.js",
+      "sha256": "1e603ae80584a7a5f999790f5a20dfb8d7464597b182c7748e84cd8817c7c8b2"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFPointer.js",
+      "sha256": "982da9ab8fc1fc8a5bd0ce9c4badc40af6da30dec4b70ae0da84623bb2d981ad"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFPrivateDict.js",
+      "sha256": "a43aa26fe69ce65b27072ad3dfd4b2e67841423782ef431e310231df54e5b49c"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFEncodings.js",
+      "sha256": "c6bfcbb646c8fc9fd880ebe7303f66a465ab01382aead5716917ec8e1c077200"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFCharsets.js",
+      "sha256": "10d84775bef3ea48aa5c41f9a1f172de3291e724f18b6ed43e8f33ee10893857"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/variations.js",
+      "sha256": "8ea7c8572be40e85eb5d6d2201655bc32c51e2eb5d8cb9eeee65c5aeec167362"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/opentype.js",
+      "sha256": "3fbfc94ebeb529bdc836b8fa3d2608ec8f3a0023637a0da668a34739180c63fd"
+    },
+    {
+      "path": "node_modules/fontkit/src/cff/CFFStandardStrings.js",
+      "sha256": "bad70982c18928ce6a951d697d9d1a01b698318f7eabf6ff0966066dadfcaa0b"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/VORG.js",
+      "sha256": "8f2fe28ef22fa65290904b2ea16343f6c1571680efaba07154515e63e16dc1e1"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/EBLC.js",
+      "sha256": "989477d539103b3405861e7138e45513f1d0b79552300c18f6440dd9d6d72efb"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/EBDT.js",
+      "sha256": "41cb7631de8cb3fe75185af813e4e72130d0b05e9c26a340af75856d13bfe186"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/sbix.js",
+      "sha256": "1c73a272d3c3174be794ee9137a156bca5a2d85eda6b8d31ea5ab21490c9a613"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/COLR.js",
+      "sha256": "e3482a201d85a6183dc856e84c73eb331f5c4bb88b8cd6ad20145d857b784f1d"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/CPAL.js",
+      "sha256": "2ea80304e3b033b515df89771bb9e24fa15671b599b50370dcd30680aba98d21"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/BASE.js",
+      "sha256": "da6dd83581f2d6b39c3add7b336e5b25b28d005f1ec2b9b52471fc19d76f4993"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/GDEF.js",
+      "sha256": "4478b5777d937ec9f9b9d71ff613c56b70e4a1c082b2e2aea23e9392449913be"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/GPOS.js",
+      "sha256": "b5d6a9c482ad78c02d0afdace958ee7c60b89d54915bdec499e932a0cba35506"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/GSUB.js",
+      "sha256": "71c8e7454f6fe08d3abefbaeef5d3e73215d0eca29a564e9031f6ef5e4d628ed"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/JSTF.js",
+      "sha256": "6c4deb152c01567fdb27800e28210123c4e6ea6eda3bb951818d92beb85e663d"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/HVAR.js",
+      "sha256": "bf8d6dd1df6cd6b78e3a64363c67c9da93363209b3785e84a89d1fcd541a6f88"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/DSIG.js",
+      "sha256": "2ee406358b15378d5360e094023a2e77c62957aeb1945bab0669fba871030128"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/gasp.js",
+      "sha256": "2b4198d267220bc4a6ee8fa03f679f9f62957e6e95cce409188f807a5bd136c9"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/hdmx.js",
+      "sha256": "c61dadce5b12a8c6ab268c7ba45a2a7fb8076394aac6c092b590f59de772ab4e"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/kern.js",
+      "sha256": "91ac1bdc17c3888ece6093afd3086c3cb186fa4afab4e8787c4b4b99c972da91"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/LTSH.js",
+      "sha256": "d27bbe072874ed30e4af6441e157542e79fa0508c8a5f2b977a4fa2627756117"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/PCLT.js",
+      "sha256": "b1a3d9df9f365ec27dcb8834f0f617b6578795a5bd918951e4e01b99c5f0aa68"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/VDMX.js",
+      "sha256": "6b57f2263d855da8e53298e91ee9940bd9517b43ba8fcccab9e7720815f33f94"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/vhea.js",
+      "sha256": "0c806e9fc941dadfc68e3b2bf1a07ec21d11caf7e1629af210a270f545193671"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/vmtx.js",
+      "sha256": "5227469395c379de4dcb6294627d6d1cbf566e81bf255487ed5053071722d170"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/avar.js",
+      "sha256": "1771fa2ff3a46731dce1de719cf35d6e0e14b0f9541c349a4a865999bbc7113c"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/bsln.js",
+      "sha256": "7cf35923381f019d744d72f25619e9e00696a622395e8bda948f4e0488ad1317"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/aat.js",
+      "sha256": "0745f365032f6eedcb9302a692e8dbe5b4bbd4dfc3fcfc02e77176bbc2738364"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/feat.js",
+      "sha256": "312ae6f96cc27f189d545b279eb62fbd87b27739085f50ddb04960b70c6e8253"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/fvar.js",
+      "sha256": "6ed69eec0e3a82a900d775ff3593221b9b2b1c95c3a16845877561032734b029"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/gvar.js",
+      "sha256": "40014d3eff8a0f72678c2336c73628f631eff85d717fb448f429857ead7d7d85"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/just.js",
+      "sha256": "a2f36cc6809869d59436c7b80f9fc583d801a5e4aff889e335d0fa056377e9ea"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/morx.js",
+      "sha256": "7e56c32ca01fc1f72396ced727e53488b91e2edec3087c613dea39cd0bf0c619"
+    },
+    {
+      "path": "node_modules/fontkit/src/tables/opbd.js",
+      "sha256": "dbbb1a10de4f86b832ed51bcd33d126f62c05dc149b646dff822ba41990de009"
+    },
+    {
+      "path": "node_modules/fontkit/src/CmapProcessor.js",
+      "sha256": "d0a76cda8586b98c804c184811ec4a6b03c93288724d8b3bc99b1f4041220721"
+    },
+    {
+      "path": "node_modules/fontkit/src/utils.js",
+      "sha256": "3924250ad3044efdb5f0d3c07b8061a95b4ffea99b024b66ff4dcf643d824aef"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/LayoutEngine.js",
+      "sha256": "8de72afb9dcedce22737ae4b960fc4501b20ccfbf58b8624b1e4d33d815bf1ed"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/KernProcessor.js",
+      "sha256": "a7c56e18660f3f3cfccd333bf226325b90e7c3de654a04bc9a04e19abda74722"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/UnicodeLayoutEngine.js",
+      "sha256": "95ca056848ad291a4136a8caea051324705ddba03bf8dcdb9c25134e83791c67"
+    },
+    {
+      "path": "node_modules/unicode-properties/dist/index.js",
+      "sha256": "67e6cab3a7360976616c3ea8c4907e2c07a83cdf6e36ac3ef5b95ff74d8ce28d"
+    },
+    {
+      "path": "node_modules/unicode-properties/dist/data.json",
+      "sha256": "d68a7653d61f8995affd7e3c82f704c9ac978ca7b3e0657dbe2ca8346946a9a0"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/GlyphRun.js",
+      "sha256": "f3c6eb92e4cefdf17fac78855759ce037d95fc51e3a3c6fb76fe474898d3df3b"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/BBox.js",
+      "sha256": "8c575077bfcc3658dfbc37daffcf62bad5500ed94357fc6dc54ab18d7a858df1"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/Script.js",
+      "sha256": "9896370aba75d0803e7e0352191f47c46410738e26f14d545b76ff367720221c"
+    },
+    {
+      "path": "node_modules/fontkit/src/layout/GlyphPosition.js",
+      "sha256": "7cb294b3b59cf9e6e3db5f0fd4095a82fdd04c5f0c574ed1703896c135cc7dbd"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATLayoutEngine.js",
+      "sha256": "3e4f12e6cbfe266d26886518ab4f5b240024afd7bb1117f06b6a426ec56e0b9f"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATFeatureMap.js",
+      "sha256": "ce123c0b83e51d12e0383f35a7d8ac1bf1e1e3afdc2c726dd6767afbd8710896"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATMorxProcessor.js",
+      "sha256": "fbd2c4d55c7f2b0f72b81d99e7d36fbc5c17db44d60eb84a85180a31ecbe5f9a"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATStateMachine.js",
+      "sha256": "dc6189803bbe903457dfb3ecb976eef5779ef21c91ac8a62df0c971d1f8b11bf"
+    },
+    {
+      "path": "node_modules/fontkit/src/aat/AATLookupTable.js",
+      "sha256": "484a5b421c0a7f6731265e73edb7243ad5274ddb727b1ca4f7602ec9b4b8d962"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/OTLayoutEngine.js",
+      "sha256": "0f5a14dc7334ded001395211a5a94dd9ba8f64cf62efffbe16eb9ebc893c3b96"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/ShapingPlan.js",
+      "sha256": "5ab659b8ad97ae0167a11093ba90d664c6301b1012cad2e51c02e66ffbf45476"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/shapers.mjs",
+      "sha256": "a3c9e54ceb77514fd7bade5f34e652ea6654848fd9457656267158a1a8e9c121"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/shapers/DefaultShaper.js",
+      "sha256": "4602f63be1ffae0e027da21243a0ae2c797cb7b42e41d9b397b3e67f6219122b"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GlyphInfo.js",
+      "sha256": "506c714aea33a2f721de03160eee632c77df9301b36c9a4d931a27bb00983b08"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/OTProcessor.js",
+      "sha256": "2c0d2668b6517e6a6778fe932823488de70d695ab41fc9ccae6d20704de0ee9c"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GlyphIterator.js",
+      "sha256": "3f1b528a8fa3ed1a55ef664808f6a4bf2cc9271969ab461697e2b8a338a19b4e"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GSUBProcessor.js",
+      "sha256": "11291caf13c2c52abe9e6a80a1700c084c400096a7d04281db55827c04ef1587"
+    },
+    {
+      "path": "node_modules/fontkit/src/opentype/GPOSProcessor.js",
+      "sha256": "fac2805a704ade02f42994a3e0fed5de016a47cb2de53c7fb2013229b7546a17"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/TTFGlyph.js",
+      "sha256": "04debb0316b462eabbace1d1cdb67f839298cd65da18f2770c3e874b380baaa1"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/Glyph.js",
+      "sha256": "0ac6365118afabb0df055e5726e1cc50b9687ccb5b3fe7033bf6b581e376c237"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/Path.js",
+      "sha256": "f465c9573862c9857ff86ead0a4f18f7b0fac81b08dab4621064d1db30c160de"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/StandardNames.js",
+      "sha256": "27a74b26e95f6907d7cc5583df191367bdda6c56d1800ae32092d9534cdb5e8f"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/CFFGlyph.js",
+      "sha256": "bddb472d4438f6c26d4b04597663f8f48a90a4a1a3b41c1b6c1e90e70c2640b5"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/SBIXGlyph.js",
+      "sha256": "e8de70be9a09b32969d6dc44bedfadf15cd191af004b134b665bc7de2c42727c"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/COLRGlyph.js",
+      "sha256": "ed1bcbe5c360a91821c1f6e39d4af59f1ae79e3ccede73d70d4c82d5b90ee49e"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/GlyphVariationProcessor.js",
+      "sha256": "f380a266a7b2c0a3ce383c68cdd91d65e906a497f166f097ab8f084eb128b85f"
+    },
+    {
+      "path": "node_modules/fontkit/src/subset/TTFSubset.js",
+      "sha256": "7fcd8f24c1e7b09a5588a831ddfc13e656fec3751a58916c381860ba12740305"
+    },
+    {
+      "path": "node_modules/fontkit/src/subset/Subset.js",
+      "sha256": "64303cb9e9067d62367441e66dfa9cd292f612917625d8ab175141482705b6f0"
+    },
+    {
+      "path": "node_modules/fontkit/src/glyph/TTFGlyphEncoder.js",
+      "sha256": "6f81c99a10fb1fea59f866318b839ed9783971d98f7dc4fa40341be766d4e52b"
+    },
+    {
+      "path": "node_modules/fontkit/src/subset/CFFSubset.js",
+      "sha256": "cd922643365275b7a9978bf7f0b022a1f778e8b85255c3ffbfa1088b4bf2e6c0"
+    },
+    {
+      "path": "node_modules/linebreak/dist/src/linebreaker.js",
+      "sha256": "77119ac9301f1fd4d0c0945be418d342fdf2f7ffdf6d8dac4f205f751885c345"
+    },
+    {
+      "path": "node_modules/linebreak/dist/node_modules/@parcel/node-resolver-core/lib/_empty.js",
+      "sha256": "5ecf2f4d83e6260dabd6ec48e76d8ddebccf956563f34072221bf960d3b8c255"
+    },
+    {
+      "path": "node_modules/linebreak/dist/src/classes.js",
+      "sha256": "ab7632ddd76daef8ac456008e64c388a61ddd1b5cb8dc2fed50adac854254baf"
+    },
+    {
+      "path": "node_modules/linebreak/dist/src/pairs.js",
+      "sha256": "b05ea2f49cc0b8ffe7df78de69a30c1dcf058981bc5fcd7f16b416339b1d40dc"
+    },
+    {
+      "path": "node_modules/png-js/lib/png-js.browser.js",
+      "sha256": "3b41dd118a64c74ece7dd0b3a0ec2139f6f9628d6f38b3a3011dcb75cd5dac1e"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/event_emitter.js",
+      "sha256": "9a7e8c2bdf5e2f76322e8f333984bcdd407c97c2acf223112418d23ea4158c45"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/stream/browser.js",
+      "sha256": "46b474f0c005cb034d29e7d3bae01803d39cb064bc02378f5740b37293e7e1ad"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/abstract_reference.js",
+      "sha256": "ef6a8da5f6a94d281995163f0acec9497455a997b802ca42b25bcbdf957d4813"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/tree.js",
+      "sha256": "82c879f69a74ee39d7845ef22dd374fa646cbac05051171617b603109ad1b6fa"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/spotcolor.js",
+      "sha256": "8e56d4b6a9a956b44eda08aaa393e661dbe2720dd8f7076230751d673c9639de"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/binary.js",
+      "sha256": "0de25f6ba6033765909f7116f17c9116c9d2a21bee206653d4085ecc2bb6714f"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/object.js",
+      "sha256": "897c69fe06b0f4f8f68f321e3e698bfe32b6b7ecf27f461d1b14683dfd40d530"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/zlib/browser.js",
+      "sha256": "819b17cdcea809cd7a3855d76b23a56cfe2a60b107b22bbe395151034bc118a6"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/reference.js",
+      "sha256": "0c6ca7292471f27d105322aec740f28469aa265a260874702b822cdcbd37e939"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/utils.js",
+      "sha256": "387fbc35a3cedffc679734f7136b4958fee9f8c350ad9175400a21724848aa41"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/page.js",
+      "sha256": "f6cdca03d3a333264311fe9dc9a74eb64ee0115c153e03c88ea8f4f695c972e5"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/name_tree.js",
+      "sha256": "b5844f309a0c73523e73bfbcf5793ecf00e2d8d84de14438601009921e4c5817"
+    },
+    {
+      "path": "node_modules/pdfkit/node_modules/@noble/hashes/esm/utils.js",
+      "sha256": "4cf4c1e05affedcb4fd584a43d76ae1a3711e34a36e2251b90c27e33ecc74fad"
+    },
+    {
+      "path": "node_modules/pdfkit/node_modules/@noble/hashes/esm/_md.js",
+      "sha256": "cefb1557e7715cb2117c83f82ef3e3175c7e0391c80bd5795b2d4effc45fc582"
+    },
+    {
+      "path": "node_modules/pdfkit/node_modules/@noble/hashes/esm/legacy.js",
+      "sha256": "4906186a82438392443e3ac2a59d0acbbec2bee2595d048c8d8c0dd6584d4bdb"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/crypto/md5.js",
+      "sha256": "32bbd7ac76e1d63e987b039ff67431acef309fe92966ec7ba330277a196cc848"
+    },
+    {
+      "path": "node_modules/pdfkit/node_modules/@noble/hashes/esm/_u64.js",
+      "sha256": "e48c0cfc10810439a4807b46db136ce603a3fa09b62584f513ef2f3ca496af54"
+    },
+    {
+      "path": "node_modules/pdfkit/node_modules/@noble/hashes/esm/sha2.js",
+      "sha256": "e729088b82e5450bff54c3a0013582aa42e1fe8f58dd31f5967f6ebe34c52299"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/crypto/sha256.js",
+      "sha256": "eaf1282a858c313088c0cac9da07c056ef685da716b05c10a94c6bc3b304e560"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/crypto/aes.js",
+      "sha256": "972e777a29291bff2192dd8549e678a96ba4daadee50cb05afcf1a8538dadce5"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/crypto/rc4.js",
+      "sha256": "4395eeedd5c9f16431e2a952424b1e0d1842e1397c5d1dfcd4ba65a885a472ae"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/crypto/random.js",
+      "sha256": "80d98f08d7c04c9c8e51428859d72c07d06b09f5fc3fc76f7d6285f8df8119fd"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/saslprep/lib/util.js",
+      "sha256": "327c84014164d9b5c4f6d15955b7bce34b5691d54f5cca499bf45479d85a88cb"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/saslprep/lib/code-points.js",
+      "sha256": "1c5607aa76ee7b1aab09a20f3584fff9f3a229a1d827140e80c4706774a1199b"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/saslprep/index.js",
+      "sha256": "92435ff5a5617fe8f4eb3cb17f7de306e5305c72edb807b719f5e1238542c828"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/security.js",
+      "sha256": "55a754042b127da1906e90abe73f289b747dd41f06f5be8d12a40cc0fc74a2bd"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/gradient.js",
+      "sha256": "3f8ec082c52f5cb9df432bd52e64f33d9cad1a404299cf5a0cf2d2660cc6da56"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/pattern.js",
+      "sha256": "253f9ac91bc221272909a4008b6b46693e233b5bc73fa30242b6f355862a4d63"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/color.js",
+      "sha256": "bbb1ee6cfecf261a822386b5448fb5e668f6f7c7d275ab3ae9e98a58ddc06724"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/path.js",
+      "sha256": "2694b1fe4e54e17424a09529bbf7684146684791b4e6e2f1734350e30f5dbb4f"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/vector.js",
+      "sha256": "114e80e56fafd4e0a47f8fc77e0589acb703317f2c6a6e85c86c89310e06e93c"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/fs/browser.js",
+      "sha256": "6b9f62ef7a408d6040642b37005db535add3930808b4495405e004962da505a8"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/font/afm.js",
+      "sha256": "bbc993861a714de8bff3fdf5e08d7bb9f7192a0c380b28188844e04030cd9fe9"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/font.js",
+      "sha256": "aa428945a756d7a144bf81f096194540e90ec3805d2aa0b035a9356544ed808a"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/font/standard.js",
+      "sha256": "e56efba82789462df189ecd9cb2475613e98742efcfe730746a9a70d05bc5699"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/font/embedded.js",
+      "sha256": "86c3ecece2323f37f9d9ff26738b520da339b5d3fb3c7cdc2ede832b9632eeb8"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/font/standard_fonts.js",
+      "sha256": "e9bec10e141a2f29c3f66d484bdd9ae05f692bf07d52793b73df53f2edeff0f3"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/font_factory.js",
+      "sha256": "4fcadb61a14b43dfb38f84c76ca7c7a17d972a3cd3763fed63bce1a5afabaed7"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/fonts.js",
+      "sha256": "d3a23e68d72b1c253026a3b9506e4efe36332fd47c396a226638e5e30f149bba"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/line_wrapper.js",
+      "sha256": "80df4c9a9eee6fe9814d3457a05ea43947e4e986d503553eee3606071c5c0636"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/text.js",
+      "sha256": "162c2a63830fce98dbd406f06f3690ff1051d23409ceb4ac33e7a7c3e76f08de"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/image/jpeg.js",
+      "sha256": "1f8212783c8c1704865d1f8c7fa1d28cfd872dda480582f48b89323fd16de38f"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/image/png.js",
+      "sha256": "5b4afdf1f935c3344fdc33c48aeb0c62a5f4b2b6c79b18f2ec9d33a356473b03"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/image.js",
+      "sha256": "7c8ea76758bfdc26b92730f703fd249d1c37c39bb0352e8c471a91fb4fdad1b6"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/images.js",
+      "sha256": "421724db24ad6884fe338b6894fd2b8bff0150f3cff537cd3a1d2905d662a366"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/structure_annotation.js",
+      "sha256": "1dc4b377e45b0caa9007536f68d7e29b3a0f2634c5353a6144cf4463da36f652"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/annotations.js",
+      "sha256": "394d7541be10a2dcd50d830c3c78a99d71fca161bb1693b10320acc38f94eecb"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/outline.js",
+      "sha256": "111b6bc8b690b164af4602121d50bb07e86fa57367fa35938cbb00504dab5a4f"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/outline.js",
+      "sha256": "ec73f23d7ff8d309de6c60e4c4c5040d749927db0d9f4c87540aa6de16e70839"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/structure_content.js",
+      "sha256": "54e741c9ba6d43165c40e5b2fc1ee4714af3188b86a030bff4bd910d5e09c41d"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/structure_element.js",
+      "sha256": "088f1ef58083d9b451288aa8e219f09cb4357b61dd8e19181045b32341903afc"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/number_tree.js",
+      "sha256": "41d073840eb0f9da7361a00d9e10d2ab15ab22248489819f16b79743fad919ab"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/markings.js",
+      "sha256": "fa663e87890ca67f19651059adabc33242a59090f1b0912da7bf4dd69a231785"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/acroform.js",
+      "sha256": "f75e1f89322c4fbecfae8ed0477f035b4e5cf61eebc608592a39ec948313235c"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/attachments.js",
+      "sha256": "aaa0399a0a69f94b3f021aa289f31c57bb348acacaadd54c7df9a097ef226e63"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/pdfa.js",
+      "sha256": "d4e2bebdf35106d731f703586ba0d6348e3d04e7ee275371b5c917cdb41f3988"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/pdfua.js",
+      "sha256": "d1f8ef2a2a3f86f475b1ea245d643aa69a6eeb0f1400c5c53ebf4a124919b01e"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/subsets.js",
+      "sha256": "7f8787e93da0805d933b3f9f06b0ea86c9fc6f1c8abc71f61a968ed29fdcc4c3"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/utils.js",
+      "sha256": "8a50ccd2123f1c8b88be8fff89e0fdb7de0837c4fdf38da9782227f4c23c3fdc"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/style.js",
+      "sha256": "17ec443103c045798e1dd4d3e55af9a595f0031c2d97e1ff888530703af30319"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/normalize.js",
+      "sha256": "af5ed5c6d1ccc097629535a2df2e369cc079bb6301e9b3dbf7e9179945bad49e"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/size.js",
+      "sha256": "fe52ce830de69fd8b5a12206a7a85f535778a10aec3dcec75fac5b5e6a577a03"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/accessibility.js",
+      "sha256": "f48b61b9b1b130804e5e3182aca4a9c0ebe8f09c56b25ffbb4a793c531202d70"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/render.js",
+      "sha256": "beb609ef632762c67b6def775344f511d0de5180ac8fb5b561d340afacdadfe8"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/table/index.js",
+      "sha256": "b30220f3d0ad9aea0be2653a59bdbdd927a7a36d91da7e8ecbf0e1ccdcece6db"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/table.js",
+      "sha256": "b80033a3cb08868606efdfb56e470ca433f31f4461ac6be573d91ab83785a18e"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/metadata.js",
+      "sha256": "d8a176aae3462eb87e9d14bfb15626bb9f7974a72d1fab888532049a431c5a8f"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/metadata.js",
+      "sha256": "ff5af72a5fcf40f517ee62e2c1e8f941af6fdbc13f84c1104d973ca53d42374e"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/document.js",
+      "sha256": "908717459e7c39591b32874fc72a9442c67bda22eebad001dd0b8b95429fa0ee"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/mixins/data/sRGB_IEC61966_2_1.icc",
+      "sha256": "7b69eea77bbecba3192016a726ecc9794150ce544c96560251e90dcff7928a45"
+    },
+    {
+      "path": "node_modules/pdfkit/lib/document.browser.js",
+      "sha256": "c42461211282f872b7578bddc2253a8322eedccb73f8c2b1e3bb8124f41860a8"
+    },
+    {
+      "path": "node_modules/pdfmake/src/helpers/variableType.js",
+      "sha256": "4538721d3b4e6736ab904c4fe0ea4318a59cc878f52646e84568e4390ae89c38"
+    },
+    {
+      "path": "node_modules/pdfmake/src/LayoutBuilder.js",
+      "sha256": "2c2538581f34e35f450a3a3697f31bd4ef9af87794f869ce7d688ae4a6eeacd8"
+    },
+    {
+      "path": "node_modules/pdfmake/src/DocPreprocessor.js",
+      "sha256": "a7c613bef4902ab3b7d2122be64e7dcbe8125f0edf37b6a2ca990850a7f55b28"
+    },
+    {
+      "path": "node_modules/pdfmake/src/helpers/node.js",
+      "sha256": "565c93a8361c6ab1b8a48a64cc44d7f838cddcde768905784bb27916eb35b8fd"
+    },
+    {
+      "path": "node_modules/pdfmake/src/DocMeasure.js",
+      "sha256": "749552a839fd89ec6a658adc010c731287184ffa8b001d6855afb0c0eab3896f"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TextInlines.js",
+      "sha256": "8ed1dfa4aa390d2935ac5c78da7d9720e4b73fbfee72b524bf5a02930ebe0ef6"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TextBreaker.js",
+      "sha256": "e3623700c8e2cc0483c1baa523012837c11c79fc67791e56316781c62c1adc1e"
+    },
+    {
+      "path": "node_modules/pdfmake/src/StyleContextStack.js",
+      "sha256": "08b33dbddd31221cfbfa3be7ee14f60ba7eae2b2cc1828f3d165523292822beb"
+    },
+    {
+      "path": "node_modules/pdfmake/src/columnCalculator.js",
+      "sha256": "0e81a5119ccbceef59f123ca173541ffa7ec033dc67e5ce92c35041f1bc2f05c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/tableLayouts.js",
+      "sha256": "64acc0a02b42f544e0298680be15099e73c01c2c6391e292ab99ef156cfdc27c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/helpers/tools.js",
+      "sha256": "df8459f7c8bee3d569018d5c89e40cd4a25ace0aed72175cb3bab375bba17e6f"
+    },
+    {
+      "path": "node_modules/pdfmake/src/qrEnc.js",
+      "sha256": "7317af8a593656edfc4e8793a3effa6bb229178742de191597ac2639c7134ebc"
+    },
+    {
+      "path": "node_modules/pdfmake/src/DocumentContext.js",
+      "sha256": "6cab2fc44fd3cd85be05e32876bc0d11d2240383da04f6a87805ec18a3a41b37"
+    },
+    {
+      "path": "node_modules/pdfmake/src/PageElementWriter.js",
+      "sha256": "03e0736df9c783329d3d52799e67e7ee96075a3ed21cfbb9c8e52b8aadd2a95d"
+    },
+    {
+      "path": "node_modules/pdfmake/src/ElementWriter.js",
+      "sha256": "0faf9e2e53b9711f125abf60d8b488d8f5090008bb2e820c3ad5428c823d4982"
+    },
+    {
+      "path": "node_modules/pdfmake/src/PageSize.js",
+      "sha256": "7baec342ce5d34458a8099ef9a223be0ca53c52a8f7eca6252e27562a093e55b"
+    },
+    {
+      "path": "node_modules/pdfmake/src/standardPageSizes.js",
+      "sha256": "25b05dbd61c3e3183f91f71431bd3590bce974cac045e8197a954b51bcf49932"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TableProcessor.js",
+      "sha256": "196138d87c1fefe908dff68d4ec540b895c3e7e1047d01f286c8537555a74891"
+    },
+    {
+      "path": "node_modules/pdfmake/src/Line.js",
+      "sha256": "187ec5dca29cb3ddcd3fb7e34e53432a4a91293a94da61dbffa5ad675463b796"
+    },
+    {
+      "path": "node_modules/pdfmake/src/SVGMeasure.js",
+      "sha256": "c4a1b1f5c16175f5bb1c961a12583ce13e6bcc082c443ce82aaa4aa702aafa96"
+    },
+    {
+      "path": "node_modules/pdfmake/src/Renderer.js",
+      "sha256": "930867878900a918e549db9e526c78072f74a7ba1f031e7d108105806117c5ff"
+    },
+    {
+      "path": "node_modules/pdfmake/src/TextDecorator.js",
+      "sha256": "f568e280e3d95c44d2a10206a58096d3eafd4f67378e3983d73be8956103930c"
+    },
+    {
+      "path": "node_modules/pdfmake/src/3rd-party/svg-to-pdfkit.js",
+      "sha256": "f8c3576736d22b1bcf55e907d87091aadbdac1a6012da2aa46b7a5702e539d02"
+    },
+    {
+      "path": "node_modules/pdfmake/src/virtual-fs.js",
+      "sha256": "bddfb7f9bbecdf5944b51cad001314daf2f4a5d8fb1d806478e6adad95c5230f"
+    },
+    {
+      "path": "node_modules/pdfmake/src/URLResolver.js",
+      "sha256": "f2e7be32ae88275a521eeb7a089e4530344d715421639768f2afbb8e236be1e9"
+    },
+    {
+      "path": "node_modules/pdfmake/src/OutputDocument.js",
+      "sha256": "b9181a81365ca93747fb30cdca16f93ed061173d057571b3530c0cb86458f877"
+    },
+    {
+      "path": "node_modules/@noble/hashes/src/sha256.ts",
+      "sha256": "f11a368d9d11ba7ec90b8e716eed2718dc52563296f8df5a5a7eb13099d67547"
+    },
+    {
+      "path": "node_modules/@noble/hashes/src/sha2.ts",
+      "sha256": "40ac41a374d2c693284562cd3342a52145ed2ac18ac8c17310f3162f2e364fd2"
+    },
+    {
+      "path": "node_modules/@noble/hashes/src/_md.ts",
+      "sha256": "e05bd04ebe3877188662b942f8318152dd2a8d2ba98f805be2b67128ec376cc5"
+    },
+    {
+      "path": "third-party/pdf-runtime-roboto/font-profile.json",
+      "sha256": "78ba36daee26f7a4d084a9fa84a58e51464c6b67a7b2187c58e8238257f915bc"
+    }
+  ],
+  "font_profile": {
+    "schema": 1,
+    "vfs_sha256": "1483ed267fe00ad90a3834441b019d856dd41ed079b2614404b2fcef425db6fc",
+    "fonts": {
+      "Roboto-Italic.ttf": {
+        "sha256": "b9e7d02d28dd215bd1dbb164d2d75bc1bbccf754a17390efc8678feb78017577",
+        "full_name": "Roboto Italic",
+        "GSUB": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ],
+        "GPOS": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ]
+      },
+      "Roboto-Medium.ttf": {
+        "sha256": "4cb9d8a346d7d9190ef145daad9a85d58e2592043b199cdb8ed52ff535c64047",
+        "full_name": "Roboto Medium",
+        "GSUB": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ],
+        "GPOS": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ]
+      },
+      "Roboto-MediumItalic.ttf": {
+        "sha256": "1b4daee5311f0bcd8e1b79d44d1d5ba675a72abb6624d2b0ed77fda1c65d77b1",
+        "full_name": "Roboto Medium Italic",
+        "GSUB": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ],
+        "GPOS": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ]
+      },
+      "Roboto-Regular.ttf": {
+        "sha256": "ab9c18a75da1636435afd2398ffce325496644a8f258f918c92c4baf34a68625",
+        "full_name": "Roboto",
+        "GSUB": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ],
+        "GPOS": [
+          "DFLT",
+          "cyrl",
+          "grek",
+          "latn"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "runtime.d.mts": {
+      "sha256": "6dee9bdd11f9ebc4bd3b5acdae05c20af2eacd7692b336971c920bc4f9e692bb",
+      "bytes": 627
+    },
+    "runtime.mjs": {
+      "sha256": "2f34855b6d912340742471cba6d694c3513caeca114784d4f2535a0dae0661da",
+      "bytes": 1241976
+    },
+    "runtime.mjs.map": {
+      "sha256": "21ace2781ddd8bd5849a9926b745df363880a95938e11cb038074de7663cb212",
+      "bytes": 2366241
+    }
+  },
+  "licenses_sha256": "324854802a9e186b4ef4aba740e1fa40dc9811a388cc2d936dfee510396fb12e",
+  "pins_sha256": "2cc3a5c3749656b71395ff373ea3ec79502c74bfd44e2f5ff415c663d738499d"
+}

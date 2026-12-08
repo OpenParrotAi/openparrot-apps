@@ -1,0 +1,11 @@
+# Release Notes
+
+## [0.9.3]
+
+- First official release
+- Run the unsigned Linux, macOS, Windows, Android, and iOS pull request builds after the required security scan. Attempt a merge of the checked revision after all required checks pass. The merge check can also be started manually.
+- Use the runner's Rustup directly for macOS desktop and iOS CI to avoid an action cleanup failure. Desktop CI uses stable Rust, and iOS CI uses Rust 1.90.0 with both simulator targets.
+- Assert the expected error in the page error boundary test through React's caught-error callback to keep its stack trace out of the security scan log.
+- Update DOMPurify and React Router to address security advisories. Pin patched `ws`, `glob`, and `minimatch` versions for the Appium 3 mobile test harness.
+- Stabilize the desktop context menu test by waiting for the app environment to be applied before dispatching a right click.
+- Pause Android and iOS builds and distribution. Validate desktop builds in pull requests and ship desktop packages only.

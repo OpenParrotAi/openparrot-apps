@@ -1,0 +1,23 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import pdfRuntimeProof from './third-party/pdf-runtime-roboto/production.mjs'
+
+const host = process.env.TAURI_DEV_HOST
+
+export default defineConfig({
+  plugins: [react(), pdfRuntimeProof()],
+  clearScreen: false,
+  server: {
+    port: 1420,
+    strictPort: true,
+    host: host || false,
+    hmr: host ? { protocol: 'ws', host, port: 1421 } : undefined,
+    watch: { ignored: ['**/src-tauri/**'] },
+  },
+  envPrefix: ['VITE_', 'TAURI_'],
+  build: {
+    target: 'esnext',
+    minify: process.env.TAURI_DEBUG ? false : 'esbuild',
+    sourcemap: Boolean(process.env.TAURI_DEBUG),
+  },
+})

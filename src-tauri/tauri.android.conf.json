@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "ai.openparrot.mobile",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "OpenParrotAI",
+        "width": 390,
+        "height": 844,
+        "minWidth": 320,
+        "minHeight": 568,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "capabilities": [
+        "mobile-capability"
+      ]
+    }
+  },
+  "bundle": {
+    "shortDescription": "OpenParrotAI mobile workspace",
+    "longDescription": "Secure mobile workspace for OpenParrotAI chats, tasks, workspaces, jobs, and notifications.",
+    "android": {
+      "versionCode": 2100003
+    }
+  }
+}

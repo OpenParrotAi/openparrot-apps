@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "repository": "OpenParrotAi/openparrot-apps",
+  "version": "0.9.3",
+  "mobile_build": 2100003,
+  "supportedApiContracts": [
+    2
+  ],
+  "windowsSigning": "unsigned",
+  "mobileRelease": false
+}

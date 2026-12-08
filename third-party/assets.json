@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Geist",
+    "version": "1.800",
+    "license": "OFL-1.1",
+    "notice_review": "complete"
+  },
+  {
+    "name": "GeistMono",
+    "version": "1.700",
+    "license": "OFL-1.1",
+    "notice_review": "complete"
+  },
+  {
+    "name": "LibreCaslonCondensed",
+    "version": "2.000",
+    "license": "OFL-1.1",
+    "notice_review": "complete"
+  },
+  {
+    "name": "Roboto",
+    "version": "3.014",
+    "license": "OFL-1.1",
+    "notice_review": "complete"
+  },
+  {
+    "name": "Assistant",
+    "version": "3.000",
+    "license": "OFL-1.1",
+    "notice_review": "complete"
+  }
+]

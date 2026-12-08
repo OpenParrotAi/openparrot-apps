@@ -1,0 +1,18 @@
+{
+  "url": "https://raw.githubusercontent.com/google/fonts/89c9db01508963eb8b48a171c8baf2ef750c5bd9/ofl/assistant/OFL.txt",
+  "sha256": "7eaf6282cfab122b99ffd62a122fc27b6c3c8f2c65b56ff9b3a25badbc64887d",
+  "packageLicense": "OFL-1.1",
+  "fontVersion": "3.000",
+  "bundle_path": "public/assets/excalidraw_editor/index.html",
+  "bundle_sha256": "c9c6d99a6d714d676766988786a3d174daeedb078c1aeba5623a5fa6d9e134bc",
+  "package": "@excalidraw/excalidraw@0.18.1",
+  "package_integrity": "sha512-6i5Gt7IDTOH//qa0Z315Ly5iVRhjWpu2whrlQFqkuwrkKUWgRsMk0P5qdE7bpyDpai7jeLeWYkyj1eVAfni1lw==",
+  "source_tag_commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+  "fonts": {
+    "Assistant-Regular.woff2": "76945f09225aae65bdbd204cb4ac40d4caa4ff67150e5074bab1a04d1b778fc3",
+    "Assistant-Medium.woff2": "81a9f280ce6a790f20ca8cd521183caa430f1f7fdc0752c36ef1cc6dc828ac57",
+    "Assistant-SemiBold.woff2": "bba47a7d1b185a4a2e0d265ec82aeac5dbc2dc9cb0f482a2ff57cbdfe4e5045d",
+    "Assistant-Bold.woff2": "e0cdd332ce039770e93ec44336b6db65f931940f42b0342aad35a06e7f991d29"
+  },
+  "verification": "All four embedded font files match dist/prod/fonts/Assistant in the integrity-checked npm package. Their name tables declare version 3.000 and OFL-1.1; the copyright holders and reserved font name match this notice."
+}

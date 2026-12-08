@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/foliojs/fontkit/d65a577ea30bfce9ce84dc8045860b2abbc1968b/LICENSE",
+  "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440",
+  "packageLicense": "MIT",
+  "packageVersion": "2.0.4",
+  "packageGitHead": "fbf3b9ef21eebd219eb73e666faed573af0fba09",
+  "packageIntegrity": "sha512-syetQadaUEDNdxdugga9CpEYVaQIxOwk7GlwZWWZ19//qW4zE5bknOKeMBDYAASwnpaSHKJITRLMF9m1fp3s6g==",
+  "upstreamCorrection": "https://github.com/foliojs/fontkit/pull/300",
+  "upstreamCorrectionMergedAt": "2026-11-02T20:04:24Z",
+  "provenanceNote": "Version 2.0.4 declares MIT in its exact package and README but omits the full notice. This is the upstream-maintainer-merged license-file correction, preserved verbatim; it is not a notice from another package."
+}
