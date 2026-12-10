@@ -24,7 +24,7 @@
     "shortDescription": "OpenParrotAI mobile workspace",
     "longDescription": "Secure mobile workspace for OpenParrotAI chats, tasks, workspaces, jobs, and notifications.",
     "android": {
-      "versionCode": 2100003
+      "versionCode": 2100004
     }
   }
 }

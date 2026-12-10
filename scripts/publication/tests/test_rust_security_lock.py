@@ -13,6 +13,7 @@ class RustSecurityLockTests(unittest.TestCase):
         # RUSTSEC-2026-0338..0342, 0346..0349, 0381, 0382, 0523, 0524 and 0538.
         # RUSTSEC-2026-0386 (tokio) and RUSTSEC-2026-0486 (rustix).
         # RUSTSEC-2026-0592 (url) and RUSTSEC-2026-0594 (cookie).
+        # RUSTSEC-2026-0649, 0650, and 0659 (serde_json).
         floors = {
             'clipboard-win': (5, 4, 3),
             'cookie': (0, 18, 3),
@@ -21,6 +22,7 @@ class RustSecurityLockTests(unittest.TestCase):
             'rustix': (1, 1, 6),
             'rustls': (0, 23, 46),
             'rustls-webpki': (0, 103, 16),
+            'serde_json': (1, 0, 157),
             'tokio': (1, 53, 3),
             'url': (2, 5, 9),
             'webpki-roots': (1, 0, 10),

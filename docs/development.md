@@ -32,9 +32,9 @@ cargo --version
 rustc --version
 ```
 
-The local notice check (`python3 scripts/publication/notices.py apps`) reports missing upstream license files separately from unfinished bundled-asset or platform dependency reviews. Both cause a nonzero exit status. A failed run produces an incomplete output directory that must not be distributed; a package's license label alone is not a replacement for its upstream notices.
+Run `npm run build` first to produce the frontend output required by the notice check. For desktop distribution, run `python3 scripts/publication/notices.py apps --desktop` to check shared, Windows, macOS, and Linux reviews. Run the command without `--desktop` to check all platforms.
 
-Run `npm run build` first to produce the frontend output required by the notice check. For desktop distribution, run `python3 scripts/publication/notices.py apps --desktop` to check shared, Windows, macOS, and Linux reviews.
+The check reports missing upstream license files and unfinished bundled-asset or platform dependency reviews separately. Either causes a nonzero exit status. Distribute the notice output only after the check succeeds.
 
 For an iPhone or iPad test device, follow [Build iOS and install it on a test device](../MOBILE.md#build-ios-and-install-it-on-a-test-device).
 
@@ -59,6 +59,8 @@ Dependencies in the app and `e2e` are pinned to exact versions; their `.npmrc` f
 The mobile test tools keep Appium 3.9.0 and override its `@appium/support` glob dependency to 14.0.2 and `readdir-glob`'s minimatch dependency to 11.0.8. These overrides address [canceled traversal continuing in the background](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) and [excessive pattern preprocessing](https://github.com/advisories/GHSA-g3hv-75wg-m249). Keep them until upstream dependencies select patched versions. After changing them, run `npm ci --prefix e2e --ignore-scripts`, `npm run check --prefix e2e` and `npm audit --prefix e2e --audit-level=high`. The checks cover Appium file matching, archive exclusions, traversal cancellation and bounded pattern preprocessing without launching a mobile device. Run these Node tests separately from the frontend Vitest suite; `npm run check` does not include them.
 
 ## Checks
+
+The Rust dependency floor check requires `serde_json` 1.0.157 or newer for RustSec advisories RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659. Run `python3 -m unittest discover -s scripts/publication/tests -p test_rust_security_lock.py` after updating the Rust lockfile.
 
 The npm audit exit status reflects vulnerabilities rated High or Critical. CI attaches the full JSON reports for the app and E2E dependencies, including Low and Moderate findings.
 
@@ -131,7 +133,9 @@ python3 -B scripts/publication/pdf_runtime.py --distribution
 ```
 
 `npm run build:pdf-runtime` intentionally regenerates the artifacts, but refuses
-changed upstream input hashes or an incomplete license catalog. Never update
+changed upstream input hashes or an incomplete license catalog. Run it after
+updating the root `package-lock.json`, including app-version-only updates,
+because the manifest records the hash of the complete lockfile. Never update
 `inputs.json` simply to make a check pass. The manifest binds package
 integrities, original source and source-map hashes, the one executable source
 transformation, fonts, licenses and output bytes. Paths are relative and no

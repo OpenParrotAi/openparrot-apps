@@ -12,7 +12,15 @@ current distribution. This does not complete any remaining dependency or platfor
 reviews, and no other review status was changed.
 
 `release-reviews.json` tracks platform dependency sets that the npm/Cargo
-collector cannot derive. The Android release currently remains pending until the
-exact `releaseRuntimeClasspath` has been inventoried and its required notices are
-included. Keep this gate pending when Gradle dependencies change until the new
-runtime set has been reviewed.
+collector cannot derive. The Android release uses the universal Gradle flavor
+with only the ARM64 ABI. After a Tauri Android build generates its Gradle
+includes, run the dependency report from `src-tauri/gen/android`.
+
+```bash
+./gradlew -PabiList=arm64-v8a -ParchList=arm64 -PtargetList=aarch64 \
+  :app:dependencies --configuration universalReleaseRuntimeClasspath
+```
+
+Keep the Android review pending until the resolved runtime artifacts have
+been inventoried and their required upstream notices are included. Repeat the
+review when the runtime dependencies change.

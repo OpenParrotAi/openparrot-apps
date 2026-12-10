@@ -1,5 +1,9 @@
 # Deployment Release Notes
 
+## [0.9.4]
+
+- Applied security fixes to the desktop app’s JSON parser.
+
 ## [0.9.3]
 
 - First official release

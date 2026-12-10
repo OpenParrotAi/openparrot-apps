@@ -1,6 +1,6 @@
 [package]
 name = "openparrot-core"
-version = "0.9.3"
+version = "0.9.4"
 license = "MIT"
 repository = "https://github.com/OpenParrotAi/openparrot-apps"
 description = "Platform-independent OpenParrot authentication, session, and HTTP client"
@@ -16,7 +16,7 @@ mime_guess = "2.0.5"
 # native roots remain enabled for desktop/private certificate authorities.
 reqwest = { version = "0.12.28", default-features = false, features = ["json", "multipart", "rustls-tls-native-roots", "rustls-tls-webpki-roots"] }
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
+serde_json = "1.0.157"
 time = { version = "0.3.55", features = ["parsing"] }
 tokio = { version = "1.49.0", features = ["sync"] }
 ts-rs = { version = "11.1.0", features = ["no-serde-warnings", "serde-compat", "serde-json-impl"] }
