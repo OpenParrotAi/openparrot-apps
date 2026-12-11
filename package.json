@@ -1,7 +1,7 @@
 {
   "name": "openparrotai-tauri-app",
   "private": true,
-  "version": "0.9.4",
+  "version": "0.9.5",
   "type": "module",
   "scripts": {
     "build:pdf-runtime": "node third-party/pdf-runtime-roboto/build.mjs --write",

@@ -69,6 +69,14 @@ def run(*args, **kwargs):
     return result.stdout
 
 
+def read_profile(path, keychain):
+    # The CMS decoder imports embedded certificates into its target keychain.
+    try:
+        return plistlib.loads(run("security", "cms", "-D", "-k", keychain, "-i", str(path)))
+    except (ValueError, ExpatError) as error:
+        raise ValueError("Could not decode the Developer ID provisioning profile in the signing keychain") from error
+
+
 @contextmanager
 def signing():
     identity = required("APPLE_SIGNING_IDENTITY")
@@ -104,8 +112,7 @@ def signing():
             matches = re.findall(r'([A-Fa-f0-9]{40}) "' + re.escape(identity) + '"', identities)
             if len(matches) != 1:
                 raise ValueError("Expected one valid Developer ID identity with private key")
-            decoded = run("security", "cms", "-D", "-i", str(directory / "profile.provisionprofile"))
-            profile = plistlib.loads(decoded)
+            profile = read_profile(directory / "profile.provisionprofile", keychain)
             entitlements = profile_entitlements(profile, identity, matches[0])
             entitlements_path = directory / "entitlements.plist"
             entitlements_path.write_bytes(plistlib.dumps(entitlements))
@@ -118,7 +125,7 @@ def signing():
             config = {"signingIdentity": identity, "hardenedRuntime": True,
                       "entitlements": str(entitlements_path),
                       "files": {"embedded.provisionprofile": str(directory / "profile.provisionprofile")}}
-            yield config, environment, entitlements, matches[0]
+            yield config, environment, entitlements, matches[0], keychain
         finally:
             if created:
                 try:
@@ -143,7 +150,7 @@ def signed_entitlements(app):
     return actual
 
 
-def verify(app, target, expected_entitlements=None, certificate_sha1=None):
+def verify(app, target, expected_entitlements=None, certificate_sha1=None, *, keychain):
     app = Path(app)
     info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
     if info.get("CFBundleIdentifier") != "ai.openparrot.app":
@@ -160,7 +167,7 @@ def verify(app, target, expected_entitlements=None, certificate_sha1=None):
     actual = signed_entitlements(app)
     if expected_entitlements is not None and actual != expected_entitlements:
         raise ValueError("Signed entitlements differ from validated profile")
-    profile = plistlib.loads(run("security", "cms", "-D", "-i", str(app / "Contents/embedded.provisionprofile")))
+    profile = read_profile(app / "Contents/embedded.provisionprofile", keychain)
     if certificate_sha1:
         identity = re.search(r"^Authority=(Developer ID Application: .+)$", details, re.MULTILINE)[1]
         if profile_entitlements(profile, identity, certificate_sha1) != actual:
@@ -191,7 +198,7 @@ def build(target):
     if config_path.exists():
         raise ValueError("Remove the stale generated release config before building")
     try:
-        with signing() as (config, environment, entitlements, certificate):
+        with signing() as (config, environment, entitlements, certificate, keychain):
             settings = release_config()
             settings["bundle"]["macOS"] = config
             config_path.write_text(json.dumps(settings))
@@ -202,7 +209,7 @@ def build(target):
             apps, dmgs = list(root.glob("macos/*.app")), list(root.glob("dmg/*.dmg"))
             if len(apps) != 1 or len(dmgs) != 1:
                 raise ValueError("Expected exactly one app and DMG")
-            verify(apps[0], target, entitlements, certificate)
+            verify(apps[0], target, entitlements, certificate, keychain=keychain)
             # Tauri notarizes the app; additionally notarize/staple the distributed container.
             notarize_dmg(dmgs[0], environment)
             collect(target)

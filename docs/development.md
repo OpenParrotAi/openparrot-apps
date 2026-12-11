@@ -36,6 +36,8 @@ Run `npm run build` first to produce the frontend output required by the notice 
 
 The check reports missing upstream license files and unfinished bundled-asset or platform dependency reviews separately. Either causes a nonzero exit status. Distribute the notice output only after the check succeeds.
 
+For signed macOS packages, the signing helper decodes provisioning profiles in its temporary signing keychain. The build account needs access to its own keychain directory, and macOS must trust the Apple Developer ID certificate chain.
+
 For an iPhone or iPad test device, follow [Build iOS and install it on a test device](../MOBILE.md#build-ios-and-install-it-on-a-test-device).
 
 ```bash

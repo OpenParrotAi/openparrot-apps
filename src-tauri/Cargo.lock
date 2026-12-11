@@ -2841,7 +2841,7 @@ dependencies = [
 
 [[package]]
 name = "openparrot-core"
-version = "0.9.4"
+version = "0.9.5"
 dependencies = [
  "base64 0.22.1",
  "httpmock",
@@ -2859,7 +2859,7 @@ dependencies = [
 
 [[package]]
 name = "openparrotai-tauri"
-version = "0.9.4"
+version = "0.9.5"
 dependencies = [
  "android-native-keyring-store",
  "apple-native-keyring-store",

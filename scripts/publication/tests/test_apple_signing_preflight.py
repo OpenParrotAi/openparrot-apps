@@ -36,7 +36,8 @@ class SigningPreflightTests(unittest.TestCase):
         @contextmanager
         def signing():
             try:
-                yield {'signingIdentity': 'Developer ID Application: Example (AB12345678)', 'entitlements': '/test-only'}, {}, {'sandbox': True}, 'A' * 40
+                yield ({'signingIdentity': 'Developer ID Application: Example (AB12345678)', 'entitlements': '/test-only'},
+                       {}, {'sandbox': True}, 'A' * 40, '/temporary/signing.keychain-db')
             finally:
                 exited.append(True)
         with patch.object(probe.macos, 'signing', signing), patch.object(probe.macos, 'run') as run, \

@@ -1,5 +1,10 @@
 # Release Notes
 
+## [0.9.5]
+
+- Decode macOS provisioning profiles in the build's temporary signing keychain so the release account can sign and verify the app using its own keychain.
+- Includes the `serde_json` security update from the 0.9.4 candidate.
+
 ## [0.9.4]
 
 - Update `serde_json` to 1.0.157 for RUSTSEC-2026-0649, RUSTSEC-2026-0650, and RUSTSEC-2026-0659.

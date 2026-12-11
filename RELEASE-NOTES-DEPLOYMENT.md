@@ -1,5 +1,10 @@
 # Deployment Release Notes
 
+## [0.9.5]
+
+- Fixed a keychain error when preparing signed macOS installers.
+- Includes the desktop JSON parser security fixes from the 0.9.4 candidate.
+
 ## [0.9.4]
 
 - Applied security fixes to the desktop app’s JSON parser.

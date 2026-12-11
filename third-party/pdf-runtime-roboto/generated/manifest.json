@@ -5,7 +5,7 @@
     "esbuild": "0.28.2",
     "node_major": 24
   },
-  "lock_sha256": "0074ce6f84ef12918678e05db72656c27d5d6f1e757e4f43c74eead1640fa674",
+  "lock_sha256": "c9e386090c5076729d3f5cf395d87732a30445a64ce48ee543083de40e792ce7",
   "inputs": [
     {
       "path": "node_modules/@noble/ciphers/esm/_polyval.js",

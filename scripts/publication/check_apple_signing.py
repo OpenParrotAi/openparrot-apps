@@ -59,7 +59,7 @@ def check():
         binary = directory / "probe"
         source.write_text("int main(void) { return 0; }\n")
         macos.run("xcrun", "clang", str(source), "-o", str(binary))
-        with macos.signing() as (config, _environment, entitlements, fingerprint):
+        with macos.signing() as (config, _environment, entitlements, fingerprint, _keychain):
             macos.run("codesign", "--force", "--sign", fingerprint, "--identifier", "ai.openparrot.app",
                       "--options", "runtime", "--timestamp", "--entitlements", config["entitlements"], str(binary))
             macos.run("codesign", "--verify", "--strict", str(binary))

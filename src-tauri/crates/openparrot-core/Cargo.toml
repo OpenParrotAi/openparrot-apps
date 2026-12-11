@@ -1,6 +1,6 @@
 [package]
 name = "openparrot-core"
-version = "0.9.4"
+version = "0.9.5"
 license = "MIT"
 repository = "https://github.com/OpenParrotAi/openparrot-apps"
 description = "Platform-independent OpenParrot authentication, session, and HTTP client"

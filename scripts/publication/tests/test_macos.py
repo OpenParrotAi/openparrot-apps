@@ -78,6 +78,30 @@ class ProfileTests(unittest.TestCase):
                     self.fail("Missing certificate accepted")
             run.assert_not_called()
 
+    def test_profile_decode_failure_names_the_operation(self):
+        with patch.object(macos, "run", side_effect=ValueError("Apple signing command failed: security")):
+            with self.assertRaisesRegex(ValueError, "decode the Developer ID provisioning profile"):
+                macos.read_profile(Path("profile.provisionprofile"), "/temporary/signing.keychain-db")
+
+    def test_signing_decodes_the_profile_in_its_temporary_keychain(self):
+        encoded = base64.b64encode(b"test-only").decode()
+        environment = {"APPLE_SIGNING_IDENTITY": self.identity, "APPLE_API_KEY": "key",
+            "APPLE_API_ISSUER": "issuer", "APPLE_CERTIFICATE_PASSWORD": "test-only",
+            "APPLE_CERTIFICATE": encoded, "APPLE_API_PRIVATE_KEY_BASE64": encoded,
+            "APPLE_DEVELOPER_ID_PROFILE_BASE64": encoded}
+
+        def command(*args):
+            if args[:2] == ("security", "find-identity"):
+                return f'{self.fingerprint} "{self.identity}"'.encode()
+            if args[:3] == ("security", "cms", "-D"):
+                return plistlib.dumps(self.profile)
+            return b""
+
+        with patch.dict(os.environ, environment, clear=True), patch.object(macos, "run", side_effect=command) as run:
+            with macos.signing() as (config, _, _, _, keychain):
+                run.assert_any_call("security", "cms", "-D", "-k", keychain, "-i",
+                                    config["files"]["embedded.provisionprofile"])
+
     def test_notarization_rejection_does_not_staple(self):
         environment = {"APPLE_API_KEY_PATH": "/private/key.p8", "APPLE_API_KEY": "key", "APPLE_API_ISSUER": "issuer"}
         with patch.object(macos, "run", return_value=b'{"status":"Invalid","id":"submission"}') as run:
@@ -169,6 +193,7 @@ class VerificationTests(unittest.TestCase):
     def verify_bundle(self, actual, expected=None, signature_valid=True):
         with tempfile.TemporaryDirectory() as directory:
             app = Path(directory) / 'App.app'
+            keychain = str(Path(directory) / 'signing.keychain-db')
             (app / 'Contents').mkdir(parents=True)
             (app / 'Contents/Info.plist').write_bytes(plistlib.dumps({
                 'CFBundleIdentifier': 'ai.openparrot.app', 'CFBundleExecutable': 'App'}))
@@ -193,11 +218,13 @@ class VerificationTests(unittest.TestCase):
             with patch.object(macos, 'run', side_effect=command) as run, \
                     patch.object(macos.subprocess, 'run', side_effect=process) as process_run:
                 try:
-                    macos.verify(app, 'aarch64-apple-darwin', expected_entitlements=expected)
+                    macos.verify(app, 'aarch64-apple-darwin', expected_entitlements=expected, keychain=keychain)
                 except ValueError:
                     self.assertFalse(any(call.args[0] == 'xcrun' for call in run.call_args_list))
                     self.assertFalse(any(call.args[0][0] == 'spctl' for call in process_run.call_args_list))
                     raise
+                run.assert_any_call('security', 'cms', '-D', '-k', keychain, '-i',
+                                    str(app / 'Contents/embedded.provisionprofile'))
                 run.assert_any_call('xcrun', 'stapler', 'validate', str(app))
 
     def test_verifies_valid_bundle_through_notarization_and_gatekeeper(self):
@@ -245,10 +272,11 @@ class BuildTests(unittest.TestCase):
                         (root / 'dmg' / f'App{index}.dmg').touch()
                 events.append('build')
 
-            def verify(app, actual_target, actual_entitlements, certificate):
+            def verify(app, actual_target, actual_entitlements, certificate, *, keychain):
                 self.assertTrue(app.is_dir())
                 self.assertEqual((actual_target, actual_entitlements, certificate),
                                  (target, entitlements, 'fingerprint'))
+                self.assertEqual(keychain, '/temporary/signing.keychain-db')
                 events.append('verify')
                 if verification_error:
                     raise ValueError(verification_error)
@@ -263,7 +291,7 @@ class BuildTests(unittest.TestCase):
                 events.append('collect')
 
             with patch.object(macos, 'signing', return_value=nullcontext(
-                    ({}, environment, entitlements, 'fingerprint'))), \
+                    ({}, environment, entitlements, 'fingerprint', '/temporary/signing.keychain-db'))), \
                     patch.object(macos.subprocess, 'run', side_effect=tauri), \
                     patch.object(macos, 'verify', side_effect=verify), \
                     patch.object(macos, 'notarize_dmg', side_effect=notarize), \
