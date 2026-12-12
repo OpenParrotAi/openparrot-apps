@@ -2,6 +2,7 @@ from copy import deepcopy
 from contextlib import chdir, nullcontext
 import base64
 from datetime import datetime, timedelta, timezone
+from functools import partial
 import hashlib
 import os
 from pathlib import Path
@@ -248,6 +249,48 @@ class VerificationTests(unittest.TestCase):
 
 
 class BuildTests(unittest.TestCase):
+    def test_tauri_wrapper_signs_only_with_the_verified_identity_and_keychain(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            keychain = str(path / "build's keychain-db")
+            certificate = "a" * 40
+            signer = path / "system codesign"
+            signer.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\"\n")
+            signer.chmod(0o700)
+            with patch.object(macos, "CODESIGN", str(signer)):
+                environment = macos.tauri_signing_environment({}, keychain, certificate)
+            invoke = partial(subprocess.run, env=environment, capture_output=True, text=True)
+            sign = invoke(["codesign", "--force", "-s", certificate, "--options", "runtime", "/tmp/My App"])
+            self.assertEqual(sign.returncode, 0)
+            self.assertEqual(sign.stdout.splitlines(), [
+                "--force", "-s", certificate, "--keychain", keychain, "--options", "runtime", "/tmp/My App",
+            ])
+            for arguments in (
+                ["--force", "-s", "Another identity", "/tmp/My App"],
+                ["--force", "-s", certificate, "--keychain", "/tmp/other", "/tmp/My App"],
+                ["--sign=" + certificate, "/tmp/My App"],
+            ):
+                with self.subTest(arguments=arguments):
+                    refusal = invoke(["codesign", *arguments])
+                    self.assertEqual(refusal.returncode, 2)
+                    self.assertEqual(refusal.stdout, "")
+            display = invoke(["codesign", "--display", "/tmp/My App"], check=True)
+            self.assertEqual(display.stdout.splitlines(), ["--display", "/tmp/My App"])
+
+    def test_signing_probe_removes_the_executable_on_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            keychain = str(Path(directory) / "signing.keychain-db")
+            certificate = "a" * 40
+            probe = Path(directory) / "codesign-probe"
+            with patch.object(macos, "run", side_effect=ValueError("identity not found")) as run:
+                with self.assertRaisesRegex(ValueError, "signing probe failed"):
+                    macos.probe_signing_identity(keychain, certificate)
+            run.assert_called_once_with(
+                macos.CODESIGN, "--force", "--sign", certificate, "--keychain", keychain,
+                "--timestamp=none", str(probe),
+            )
+            self.assertFalse(probe.exists())
+
     def exercise_build(self, target, app_count=1, dmg_count=1, verification_error=None):
         with tempfile.TemporaryDirectory() as directory, chdir(directory):
             Path('src-tauri').mkdir()
@@ -255,14 +298,23 @@ class BuildTests(unittest.TestCase):
             root = Path('src-tauri/target') / target / 'release/bundle'
             events = []
             environment = {'APPLE_API_KEY_PATH': '/temporary/api.p8'}
+            certificate = "a" * 40
+            keychain = str(Path(directory) / "signing.keychain-db")
             signing_secrets = {'APPLE_CERTIFICATE': 'test-certificate', 'APPLE_CERTIFICATE_PASSWORD': 'test-password'}
             entitlements = {'com.apple.security.app-sandbox': True}
 
-            def tauri(command, **kwargs):
+            def probe(actual_keychain, actual_certificate):
+                self.assertEqual((actual_keychain, actual_certificate), (keychain, certificate))
+                events.append("probe")
+
+            def tauri(command, *, env, check):
                 self.assertTrue(config_path.is_file())
-                self.assertTrue((Path(directory) / 'Library/Keychains').is_dir())
+                self.assertTrue((Path(env["PATH"].split(os.pathsep)[0]) / "codesign").is_file())
                 self.assertEqual(command[command.index('--target') + 1], target)
-                self.assertEqual(kwargs, {'env': environment | signing_secrets, 'check': True})
+                self.assertTrue(check)
+                self.assertEqual(env["APPLE_SIGNING_IDENTITY"], certificate)
+                self.assertEqual(env["APPLE_API_KEY_PATH"], environment["APPLE_API_KEY_PATH"])
+                self.assertFalse(signing_secrets.keys() & env.keys())
                 bundles = command[command.index('--bundles') + 1].split(',')
                 # Model Tauri's cleanup: DMG-only builds do not retain an app.
                 if 'app' in bundles:
@@ -274,11 +326,11 @@ class BuildTests(unittest.TestCase):
                         (root / 'dmg' / f'App{index}.dmg').touch()
                 events.append('build')
 
-            def verify(app, actual_target, actual_entitlements, certificate, *, keychain):
+            def verify(app, actual_target, actual_entitlements, actual_certificate, **kwargs):
                 self.assertTrue(app.is_dir())
-                self.assertEqual((actual_target, actual_entitlements, certificate),
-                                 (target, entitlements, 'fingerprint'))
-                self.assertEqual(keychain, '/temporary/signing.keychain-db')
+                self.assertEqual((actual_target, actual_entitlements, actual_certificate),
+                                 (target, entitlements, certificate))
+                self.assertEqual(kwargs, {'keychain': keychain})
                 events.append('verify')
                 if verification_error:
                     raise ValueError(verification_error)
@@ -293,9 +345,9 @@ class BuildTests(unittest.TestCase):
                 events.append('collect')
 
             with patch.dict(os.environ, signing_secrets), \
-                    patch.object(macos.Path, 'home', return_value=Path(directory)), \
                     patch.object(macos, 'signing', return_value=nullcontext(
-                    ({}, environment, entitlements, 'fingerprint', '/temporary/signing.keychain-db'))), \
+                    ({"signingIdentity": certificate}, environment, entitlements, certificate, keychain))), \
+                    patch.object(macos, 'probe_signing_identity', side_effect=probe), \
                     patch.object(macos.subprocess, 'run', side_effect=tauri), \
                     patch.object(macos, 'verify', side_effect=verify), \
                     patch.object(macos, 'notarize_dmg', side_effect=notarize), \
@@ -303,14 +355,14 @@ class BuildTests(unittest.TestCase):
                 if app_count != 1 or dmg_count != 1:
                     with self.assertRaisesRegex(ValueError, 'Expected exactly one app and DMG'):
                         macos.build(target)
-                    self.assertEqual(events, ['build'])
+                    self.assertEqual(events, ['probe', 'build'])
                 elif verification_error:
                     with self.assertRaisesRegex(ValueError, verification_error):
                         macos.build(target)
-                    self.assertEqual(events, ['build', 'verify'])
+                    self.assertEqual(events, ['probe', 'build', 'verify'])
                 else:
                     macos.build(target)
-                    self.assertEqual(events, ['build', 'verify', 'notarize', 'collect'])
+                    self.assertEqual(events, ['probe', 'build', 'verify', 'notarize', 'collect'])
             self.assertFalse(config_path.exists())
 
     def test_both_architectures_retain_app_for_verification_before_collection(self):

@@ -1,5 +1,10 @@
 # Release Notes
 
+## [0.9.7]
+
+- Sign macOS release bundles with the Developer ID certificate fingerprint and the same temporary keychain used to validate the provisioning profile. Check signing access before compiling the app.
+- Advance the shared mobile build number required to stage the desktop-only release.
+
 ## [0.9.6]
 
 - Let Tauri import the validated Developer ID certificate into its signing keychain so `codesign` can locate the private key.

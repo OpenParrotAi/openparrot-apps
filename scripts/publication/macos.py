@@ -9,11 +9,14 @@ from pathlib import Path
 import plistlib
 import re
 import secrets
+import shlex
+import shutil
 import subprocess
 import tempfile
 from xml.parsers.expat import ExpatError
 
 
+CODESIGN = "/usr/bin/codesign"
 REQUIRED_ENTITLEMENTS = (
     "com.apple.security.app-sandbox",
     "com.apple.security.network.client",
@@ -77,6 +80,55 @@ def read_profile(path, keychain):
         raise ValueError("Could not decode the Developer ID provisioning profile in the signing keychain") from error
 
 
+def probe_signing_identity(keychain, certificate):
+    probe = Path(keychain).with_name("codesign-probe")
+    shutil.copyfile("/usr/bin/true", probe)
+    try:
+        probe.chmod(0o700)
+        run(CODESIGN, "--force", "--sign", certificate, "--keychain", keychain, "--timestamp=none", str(probe))
+        run(CODESIGN, "--verify", "--strict", str(probe))
+    except ValueError as error:
+        raise ValueError("Developer ID signing probe failed in the temporary keychain") from error
+    finally:
+        probe.unlink(missing_ok=True)
+
+
+def tauri_signing_environment(environment, keychain, certificate):
+    # Tauri CLI 2.12 signs with `codesign --force -s <identity>`. Keep its
+    # bundle and notarization order while directing those calls to our keychain.
+    directory = Path(keychain).parent / "bin"
+    directory.mkdir(mode=0o700)
+    wrapper = directory / "codesign"
+    quote = shlex.quote
+    wrapper.write_text(f"""#!/bin/sh
+set -eu
+identity={quote(certificate)}
+keychain={quote(keychain)}
+if [ "$#" -ge 3 ] && [ "$1" = --force ] && [ "$2" = -s ] && [ "$3" = "$identity" ]; then
+    shift 3
+    for argument do
+        case "$argument" in
+            --keychain|--keychain=*|-s*|--sign|--sign=*)
+                echo "Unexpected signing option in Tauri codesign call" >&2
+                exit 2 ;;
+        esac
+    done
+    exec {quote(CODESIGN)} --force -s "$identity" --keychain "$keychain" "$@"
+fi
+for argument do
+    case "$argument" in
+        -s*|--sign|--sign=*)
+            echo "Unexpected Tauri codesign identity or signing arguments" >&2
+            exit 2 ;;
+    esac
+done
+exec {quote(CODESIGN)} "$@"
+""")
+    wrapper.chmod(0o700)
+    return dict(environment, APPLE_SIGNING_IDENTITY=certificate,
+                PATH=os.pathsep.join((str(directory), environment.get("PATH") or os.defpath)))
+
+
 @contextmanager
 def signing():
     identity = required("APPLE_SIGNING_IDENTITY")
@@ -119,10 +171,9 @@ def signing():
             entitlements_path.chmod(0o600)
             run("plutil", "-lint", str(entitlements_path))
             environment = dict(os.environ, APPLE_API_KEY_PATH=str(directory / "api.p8"))
-            # Only the Tauri build needs the certificate and export password again.
             environment.pop("APPLE_CERTIFICATE", None)
             environment.pop("APPLE_CERTIFICATE_PASSWORD", None)
-            config = {"signingIdentity": identity, "hardenedRuntime": True,
+            config = {"signingIdentity": matches[0], "hardenedRuntime": True,
                       "entitlements": str(entitlements_path),
                       "files": {"embedded.provisionprofile": str(directory / "profile.provisionprofile")}}
             yield config, environment, entitlements, matches[0], keychain
@@ -199,16 +250,11 @@ def build(target):
         raise ValueError("Remove the stale generated release config before building")
     try:
         with signing() as (config, environment, entitlements, certificate, keychain):
+            probe_signing_identity(keychain, certificate)
             settings = release_config()
             settings["bundle"]["macOS"] = config
             config_path.write_text(json.dumps(settings))
-            # Tauri supplies --keychain to codesign only when it imports the certificate itself.
-            (Path.home() / "Library" / "Keychains").mkdir(mode=0o700, parents=True, exist_ok=True)
-            tauri_environment = dict(
-                environment,
-                APPLE_CERTIFICATE=required("APPLE_CERTIFICATE"),
-                APPLE_CERTIFICATE_PASSWORD=required("APPLE_CERTIFICATE_PASSWORD"),
-            )
+            tauri_environment = tauri_signing_environment(environment, keychain, certificate)
             # A DMG-only build deletes the intermediate app before verification.
             subprocess.run(["npm", "run", "tauri", "--", "build", "--target", target,
                             "--bundles", "app,dmg", "--config", str(config_path)], env=tauri_environment, check=True)

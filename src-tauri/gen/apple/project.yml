@@ -54,8 +54,8 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        CFBundleShortVersionString: 0.9.6
-        CFBundleVersion: "2100006"
+        CFBundleShortVersionString: 0.9.7
+        CFBundleVersion: "2100007"
     entitlements:
       path: openparrotai-tauri_iOS/openparrotai-tauri_iOS.entitlements
     scheme:

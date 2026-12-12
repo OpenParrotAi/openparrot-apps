@@ -22,8 +22,8 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = System.getenv("OPENPARROT_MOBILE_BUILD")?.toInt()
-            ?: tauriProperties.getProperty("tauri.android.versionCode", "2100006").toInt()
-        versionName = tauriProperties.getProperty("tauri.android.versionName", "0.9.6")
+            ?: tauriProperties.getProperty("tauri.android.versionCode", "2100007").toInt()
+        versionName = tauriProperties.getProperty("tauri.android.versionName", "0.9.7")
     }
     signingConfigs {
         create("release") {

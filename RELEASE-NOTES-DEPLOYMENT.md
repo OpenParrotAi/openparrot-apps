@@ -1,5 +1,10 @@
 # Deployment Release Notes
 
+## [0.9.7]
+
+- Fixed how the macOS release build locates the certificate used to sign the downloadable installers.
+- Corrected the release configuration so the desktop downloads can be prepared for distribution.
+
 ## [0.9.6]
 
 - Fixed a certificate lookup error when signing macOS installers.
