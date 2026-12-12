@@ -255,12 +255,14 @@ class BuildTests(unittest.TestCase):
             root = Path('src-tauri/target') / target / 'release/bundle'
             events = []
             environment = {'APPLE_API_KEY_PATH': '/temporary/api.p8'}
+            signing_secrets = {'APPLE_CERTIFICATE': 'test-certificate', 'APPLE_CERTIFICATE_PASSWORD': 'test-password'}
             entitlements = {'com.apple.security.app-sandbox': True}
 
             def tauri(command, **kwargs):
                 self.assertTrue(config_path.is_file())
+                self.assertTrue((Path(directory) / 'Library/Keychains').is_dir())
                 self.assertEqual(command[command.index('--target') + 1], target)
-                self.assertEqual(kwargs, {'env': environment, 'check': True})
+                self.assertEqual(kwargs, {'env': environment | signing_secrets, 'check': True})
                 bundles = command[command.index('--bundles') + 1].split(',')
                 # Model Tauri's cleanup: DMG-only builds do not retain an app.
                 if 'app' in bundles:
@@ -290,7 +292,9 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(actual_target, target)
                 events.append('collect')
 
-            with patch.object(macos, 'signing', return_value=nullcontext(
+            with patch.dict(os.environ, signing_secrets), \
+                    patch.object(macos.Path, 'home', return_value=Path(directory)), \
+                    patch.object(macos, 'signing', return_value=nullcontext(
                     ({}, environment, entitlements, 'fingerprint', '/temporary/signing.keychain-db'))), \
                     patch.object(macos.subprocess, 'run', side_effect=tauri), \
                     patch.object(macos, 'verify', side_effect=verify), \

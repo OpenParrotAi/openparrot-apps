@@ -119,7 +119,7 @@ def signing():
             entitlements_path.chmod(0o600)
             run("plutil", "-lint", str(entitlements_path))
             environment = dict(os.environ, APPLE_API_KEY_PATH=str(directory / "api.p8"))
-            # Use our temporary keychain; prevent Tauri from importing a second one.
+            # Only the Tauri build needs the certificate and export password again.
             environment.pop("APPLE_CERTIFICATE", None)
             environment.pop("APPLE_CERTIFICATE_PASSWORD", None)
             config = {"signingIdentity": identity, "hardenedRuntime": True,
@@ -202,9 +202,16 @@ def build(target):
             settings = release_config()
             settings["bundle"]["macOS"] = config
             config_path.write_text(json.dumps(settings))
+            # Tauri supplies --keychain to codesign only when it imports the certificate itself.
+            (Path.home() / "Library" / "Keychains").mkdir(mode=0o700, parents=True, exist_ok=True)
+            tauri_environment = dict(
+                environment,
+                APPLE_CERTIFICATE=required("APPLE_CERTIFICATE"),
+                APPLE_CERTIFICATE_PASSWORD=required("APPLE_CERTIFICATE_PASSWORD"),
+            )
             # A DMG-only build deletes the intermediate app before verification.
             subprocess.run(["npm", "run", "tauri", "--", "build", "--target", target,
-                            "--bundles", "app,dmg", "--config", str(config_path)], env=environment, check=True)
+                            "--bundles", "app,dmg", "--config", str(config_path)], env=tauri_environment, check=True)
             root = Path("src-tauri/target") / target / "release/bundle"
             apps, dmgs = list(root.glob("macos/*.app")), list(root.glob("dmg/*.dmg"))
             if len(apps) != 1 or len(dmgs) != 1:

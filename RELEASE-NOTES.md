@@ -1,5 +1,10 @@
 # Release Notes
 
+## [0.9.6]
+
+- Let Tauri import the validated Developer ID certificate into its signing keychain so `codesign` can locate the private key.
+- Includes the macOS provisioning-profile and desktop JSON parser fixes from the previous release candidates.
+
 ## [0.9.5]
 
 - Decode macOS provisioning profiles in the build's temporary signing keychain so the release account can sign and verify the app using its own keychain.

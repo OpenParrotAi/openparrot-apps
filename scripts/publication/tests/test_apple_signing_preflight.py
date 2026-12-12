@@ -49,6 +49,8 @@ class SigningPreflightTests(unittest.TestCase):
                 self.assertFalse(result['notarization_submitted'])
                 self.assertFalse(result['probe_executed'])
                 self.assertEqual([call.args[0] for call in run.call_args_list], ['xcrun', 'codesign', 'codesign'])
+                self.assertEqual(run.call_args_list[1].args[1:6],
+                                 ('--force', '--sign', 'A' * 40, '--keychain', '/temporary/signing.keychain-db'))
                 return result
             finally:
                 self.assertEqual(exited, [True])

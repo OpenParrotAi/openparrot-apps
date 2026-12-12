@@ -1,5 +1,10 @@
 # Deployment Release Notes
 
+## [0.9.6]
+
+- Fixed a certificate lookup error when signing macOS installers.
+- Includes the macOS provisioning-profile and desktop JSON parser fixes from the previous release candidates.
+
 ## [0.9.5]
 
 - Fixed a keychain error when preparing signed macOS installers.
