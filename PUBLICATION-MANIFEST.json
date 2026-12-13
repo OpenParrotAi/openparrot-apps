@@ -46,11 +46,11 @@
     },
     "RELEASE-NOTES-DEPLOYMENT.md": {
       "executable": false,
-      "sha256": "d11980f278412bd8ad7a69e05b4f32028d0256605a97673160a874acdba839e5"
+      "sha256": "db585c605f276515b5972bbddb2479e2c1c6e7f163472eedffe58ad530aaa63a"
     },
     "RELEASE-NOTES.md": {
       "executable": false,
-      "sha256": "51c5aa8a41d37c883ffa5e1c0fd246ad224f38d0fd3c374b3f5577a6dc36cb73"
+      "sha256": "244c197f62678453154238a9f82214af89fac55f9ffeb7b49697128304fd4461"
     },
     "biome.json": {
       "executable": false,
@@ -146,11 +146,11 @@
     },
     "package-lock.json": {
       "executable": false,
-      "sha256": "f31571493f1509f2ffbd861f56237aa5acdb45a9eb7d7563b593ee8dd45bd9e0"
+      "sha256": "55608da73e6746d0a884f753252bb76032f6bf8122d3bbd0544ec7f5be6e0e8c"
     },
     "package.json": {
       "executable": false,
-      "sha256": "7aea35594db4b30b2e26faeffc0ea2bfac4ca5b4de77dc22ea8e0fd7770b66f3"
+      "sha256": "bafd4221865594f9cbec579907c598f8d903c43881dd3fb2e3a3dbec61b34b71"
     },
     "public/assets/fonts/Geist/Geist-Bold.ttf": {
       "executable": false,
@@ -190,7 +190,7 @@
     },
     "release.json": {
       "executable": false,
-      "sha256": "4ffa8f9a48b5a2038b57774fbeabd77e8542a2244e0d6c71000aa2893d9a2bac"
+      "sha256": "f08efdb6bac1e874cb7494d928d05f08c8b892417cfc75d9732f2277fbd03c38"
     },
     "scripts/configure-android-ci.py": {
       "executable": false,
@@ -222,7 +222,7 @@
     },
     "scripts/publication/macos.py": {
       "executable": false,
-      "sha256": "0ba436bf553a761e08271b02f3539992442ad01094499e0a791c466adc3c8c32"
+      "sha256": "2fd41d6fa1413d51a7f457961785eb864619e920e53aedbffc0a753f3cf5f94c"
     },
     "scripts/publication/notices.py": {
       "executable": false,
@@ -278,7 +278,7 @@
     },
     "scripts/publication/tests/test_macos.py": {
       "executable": false,
-      "sha256": "a68e3ed6e853bc7af8c409e3a64a952a7976b6cbfbbbc6d7ef9ea2698e9250eb"
+      "sha256": "d2b7a09c14fc693690913f001ad9a0192cf3145f4939f83f5b933b22a375ca49"
     },
     "scripts/publication/tests/test_notices.py": {
       "executable": false,
@@ -334,11 +334,11 @@
     },
     "src-tauri/Cargo.lock": {
       "executable": false,
-      "sha256": "0c77325a7cde9e89cad855837e63bc0addbd42a18783fc387de01f7e00a986f4"
+      "sha256": "8bd74d72ca537c8ab840fd3aa356e56f3513ac04692ee26045bf0ec9aa0a80fd"
     },
     "src-tauri/Cargo.toml": {
       "executable": false,
-      "sha256": "0693d9bf650aa7878ee6fc5b4ec277b393004ae215f11b7a31d7a57de2b849b5"
+      "sha256": "1149caff4cdb4066aa70f2bf61c21fb5afe4bbae83d54a8b75bd5ca0120966b7"
     },
     "src-tauri/Entitlements.plist": {
       "executable": false,
@@ -550,7 +550,7 @@
     },
     "src-tauri/crates/openparrot-core/Cargo.toml": {
       "executable": false,
-      "sha256": "d7a3f5e5db5b530b04b6f201ecb6674b007a32903fc3e8b3148cc96f6f223aa5"
+      "sha256": "772a00ce1d7492ad4265aebff63c6e61f644a3f61eb0dd414b483e03d6e7d840"
     },
     "src-tauri/crates/openparrot-core/src/client.rs": {
       "executable": false,
@@ -626,7 +626,7 @@
     },
     "src-tauri/gen/android/app/build.gradle.kts": {
       "executable": false,
-      "sha256": "10b22ea4df24ddb6db501c66167f2eb0312bd47042c77a5ea9ec9d1fc955492c"
+      "sha256": "8b66c9e2220aa3615ac5d00645b599dc62bf39992630730aa9c19556451ad616"
     },
     "src-tauri/gen/android/app/proguard-rules.pro": {
       "executable": false,
@@ -890,7 +890,7 @@
     },
     "src-tauri/gen/apple/openparrotai-tauri_iOS/Info.plist": {
       "executable": false,
-      "sha256": "f4ce3249d364a0e1d20cbae3720cac3c0d76b5a307fa9ab898a96802e2a156c2"
+      "sha256": "1b6b60af87ca46ce6a6e5f69f38f2bf8442a1d794f974fae9cef35f3248f52e5"
     },
     "src-tauri/gen/apple/openparrotai-tauri_iOS/openparrotai-tauri_iOS.entitlements": {
       "executable": false,
@@ -898,7 +898,7 @@
     },
     "src-tauri/gen/apple/project.yml": {
       "executable": false,
-      "sha256": "a04204e3eaf6a06d3d0e00333c94c0acbf3fe4457499c43a868fca69b6b7f14e"
+      "sha256": "24f20b9616ca6dfe2c8cc94964053667b8f8898147a8fb5ae35f3c3be5747095"
     },
     "src-tauri/gen/schemas/acl-manifests.json": {
       "executable": false,
@@ -1226,15 +1226,15 @@
     },
     "src-tauri/tauri.android.conf.json": {
       "executable": false,
-      "sha256": "1e9c5de6802f6ecbbb210f6a95ada323764565d116548e0ab693539d2b5b90a9"
+      "sha256": "63ba2799e945c40c538b4d57066f88303f33be2183e2718df693c373f1ba0fcc"
     },
     "src-tauri/tauri.conf.json": {
       "executable": false,
-      "sha256": "a2d1ffa8a29dd81e57c38aedaefd7bbb1fbd722d4695016da7d6f8a817c5d294"
+      "sha256": "75a8a4ff791da4a5de81f0e9c865f6ebaa46b2a88fda0ed868be81ff0d2b89b5"
     },
     "src-tauri/tauri.ios.conf.json": {
       "executable": false,
-      "sha256": "53cba7d23c24d8fbb47275bb04a4160e06e5b7c005e32eac74b295e5859c8fa6"
+      "sha256": "1758991b0124e5f800e4c114e1d67c0558165c91f0535bb0e04bbf6d1ecd0f16"
     },
     "src-tauri/tauri.linux.conf.json": {
       "executable": false,
@@ -2478,7 +2478,7 @@
     },
     "third-party/pdf-runtime-roboto/generated/manifest.json": {
       "executable": false,
-      "sha256": "75f4eb32d5e597270cd556025a4a2d0408c6cd68dac0864716769a839d76e97c"
+      "sha256": "b2531546b0ba728335cb77ce86a7b6d10291904a760b8c62714026d42711db61"
     },
     "third-party/pdf-runtime-roboto/generated/runtime.d.mts": {
       "executable": false,

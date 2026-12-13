@@ -1,5 +1,9 @@
 # Deployment Release Notes
 
+## [0.9.8]
+
+- Check that the release runner can sign macOS code before building the installers.
+
 ## [0.9.7]
 
 - Fixed how the macOS release build locates the certificate used to sign the downloadable installers.

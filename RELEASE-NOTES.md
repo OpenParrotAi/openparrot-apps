@@ -1,5 +1,9 @@
 # Release Notes
 
+## [0.9.8]
+
+- Check Developer ID signing on a freshly compiled macOS executable and classify signing failures without exposing keychain paths or credentials.
+
 ## [0.9.7]
 
 - Sign macOS release bundles with the Developer ID certificate fingerprint and the same temporary keychain used to validate the provisioning profile. Check signing access before compiling the app.

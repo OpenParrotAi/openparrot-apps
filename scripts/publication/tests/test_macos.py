@@ -103,6 +103,24 @@ class ProfileTests(unittest.TestCase):
                 run.assert_any_call("security", "cms", "-D", "-k", keychain, "-i",
                                     config["files"]["embedded.provisionprofile"])
 
+    def test_signing_check_does_not_require_notarization_credentials(self):
+        encoded = base64.b64encode(b"test-only").decode()
+        environment = {"APPLE_SIGNING_IDENTITY": self.identity, "APPLE_CERTIFICATE_PASSWORD": "test-only",
+                       "APPLE_CERTIFICATE": encoded, "APPLE_DEVELOPER_ID_PROFILE_BASE64": encoded}
+
+        def command(*args):
+            if args[:2] == ("security", "find-identity"):
+                return f'{self.fingerprint} "{self.identity}"'.encode()
+            if args[:3] == ("security", "cms", "-D"):
+                return plistlib.dumps(self.profile)
+            return b""
+
+        with patch.dict(os.environ, environment, clear=True), patch.object(macos, "run", side_effect=command):
+            with macos.signing(notarization=False) as (_, resulting_environment, _, certificate, keychain):
+                self.assertEqual(certificate, self.fingerprint)
+                self.assertNotIn("APPLE_API_KEY_PATH", resulting_environment)
+                self.assertFalse(Path(keychain).with_name("api.p8").exists())
+
     def test_notarization_rejection_does_not_staple(self):
         environment = {"APPLE_API_KEY_PATH": "/private/key.p8", "APPLE_API_KEY": "key", "APPLE_API_ISSUER": "issuer"}
         with patch.object(macos, "run", return_value=b'{"status":"Invalid","id":"submission"}') as run:
@@ -282,14 +300,39 @@ class BuildTests(unittest.TestCase):
             keychain = str(Path(directory) / "signing.keychain-db")
             certificate = "a" * 40
             probe = Path(directory) / "codesign-probe"
-            with patch.object(macos, "run", side_effect=ValueError("identity not found")) as run:
-                with self.assertRaisesRegex(ValueError, "signing probe failed"):
+            def command(*args, **kwargs):
+                if args[:2] == ("xcrun", "clang"):
+                    self.assertIn(b"int main(void)", kwargs["input"])
+                    probe.write_bytes(b"fixture")
+                else:
+                    raise ValueError("no identity found")
+
+            with patch.object(macos, "run", side_effect=command) as run:
+                with self.assertRaisesRegex(ValueError, "signing probe failed.*no identity found"):
                     macos.probe_signing_identity(keychain, certificate)
-            run.assert_called_once_with(
+            run.assert_any_call(
+                "xcrun", "clang", "-arch", "arm64", "-x", "c", "-", "-o", str(probe),
+                input=b"int main(void) { return 0; }\n",
+            )
+            run.assert_any_call(
                 macos.CODESIGN, "--force", "--sign", certificate, "--keychain", keychain,
                 "--timestamp=none", str(probe),
             )
             self.assertFalse(probe.exists())
+
+    def test_codesign_failure_reports_only_known_diagnostics(self):
+        for stderr, detail in (
+            (b"/private/keychain: no identity found", "no identity found"),
+            (b"secret output: errSecInternalComponent; unable to build chain to self-signed root",
+             "unable to build chain to self-signed root"),
+            (b"private path and unknown output", "unclassified signing error"),
+        ):
+            with self.subTest(detail=detail):
+                result = subprocess.CompletedProcess([macos.CODESIGN], 1, stdout=b"", stderr=stderr)
+                with patch.object(macos.subprocess, "run", return_value=result):
+                    with self.assertRaises(ValueError) as error:
+                        macos.run(macos.CODESIGN, "private argument")
+                self.assertEqual(str(error.exception), f"Apple codesign failed (exit 1): {detail}")
 
     def exercise_build(self, target, app_count=1, dmg_count=1, verification_error=None):
         with tempfile.TemporaryDirectory() as directory, chdir(directory):

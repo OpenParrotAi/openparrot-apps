@@ -10,13 +10,22 @@ import plistlib
 import re
 import secrets
 import shlex
-import shutil
 import subprocess
 import tempfile
 from xml.parsers.expat import ExpatError
 
 
 CODESIGN = "/usr/bin/codesign"
+CODESIGN_DIAGNOSTICS = (
+    "unable to build chain to self-signed root",
+    "User interaction is not allowed",
+    "errSecInteractionNotAllowed",
+    "no identity found",
+    "The specified item could not be found in the keychain",
+    "The specified keychain could not be found",
+    "bundle format unrecognized, invalid, or unsuitable",
+    "errSecInternalComponent",
+)
 REQUIRED_ENTITLEMENTS = (
     "com.apple.security.app-sandbox",
     "com.apple.security.network.client",
@@ -68,6 +77,11 @@ def run(*args, **kwargs):
     # Do not surface command arguments containing signing passwords on failure.
     result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)
     if result.returncode:
+        if args[0] == CODESIGN:
+            stderr = result.stderr.lower()
+            detail = next((message for message in CODESIGN_DIAGNOSTICS if message.lower().encode() in stderr),
+                          "unclassified signing error")
+            raise ValueError(f"Apple codesign failed (exit {result.returncode}): {detail}")
         raise ValueError("Apple signing command failed: " + args[0])
     return result.stdout
 
@@ -82,13 +96,14 @@ def read_profile(path, keychain):
 
 def probe_signing_identity(keychain, certificate):
     probe = Path(keychain).with_name("codesign-probe")
-    shutil.copyfile("/usr/bin/true", probe)
     try:
-        probe.chmod(0o700)
+        # Match the release architecture without inheriting Apple platform code signatures.
+        run("xcrun", "clang", "-arch", "arm64", "-x", "c", "-", "-o", str(probe),
+            input=b"int main(void) { return 0; }\n")
         run(CODESIGN, "--force", "--sign", certificate, "--keychain", keychain, "--timestamp=none", str(probe))
         run(CODESIGN, "--verify", "--strict", str(probe))
     except ValueError as error:
-        raise ValueError("Developer ID signing probe failed in the temporary keychain") from error
+        raise ValueError(f"Developer ID signing probe failed in the temporary keychain: {error}") from None
     finally:
         probe.unlink(missing_ok=True)
 
@@ -130,18 +145,21 @@ exec {quote(CODESIGN)} "$@"
 
 
 @contextmanager
-def signing():
+def signing(*, notarization=True):
     identity = required("APPLE_SIGNING_IDENTITY")
     if not identity.startswith("Developer ID Application: "):
         raise ValueError("A Developer ID Application certificate is required")
-    for name in ("APPLE_API_KEY", "APPLE_API_ISSUER", "APPLE_CERTIFICATE_PASSWORD"):
-        required(name)
+    certificate_password = required("APPLE_CERTIFICATE_PASSWORD")
+    files = [("APPLE_CERTIFICATE", "certificate.p12"),
+             ("APPLE_DEVELOPER_ID_PROFILE_BASE64", "profile.provisionprofile")]
+    if notarization:
+        required("APPLE_API_KEY")
+        required("APPLE_API_ISSUER")
+        files.append(("APPLE_API_PRIVATE_KEY_BASE64", "api.p8"))
     with tempfile.TemporaryDirectory(prefix="openparrot-signing-") as temporary:
         directory = Path(temporary)
         directory.chmod(0o700)
-        for name, filename in (("APPLE_CERTIFICATE", "certificate.p12"),
-                               ("APPLE_API_PRIVATE_KEY_BASE64", "api.p8"),
-                               ("APPLE_DEVELOPER_ID_PROFILE_BASE64", "profile.provisionprofile")):
+        for name, filename in files:
             target = directory / filename
             with target.open("xb") as output:
                 target.chmod(0o600)
@@ -156,7 +174,7 @@ def signing():
             run("security", "set-keychain-settings", "-lut", "21600", keychain)
             run("security", "unlock-keychain", "-p", password, keychain)
             run("security", "import", str(directory / "certificate.p12"), "-k", keychain,
-                "-P", required("APPLE_CERTIFICATE_PASSWORD"), "-T", "/usr/bin/codesign")
+                "-P", certificate_password, "-T", CODESIGN)
             run("security", "set-key-partition-list", "-S", "apple-tool:,apple:,codesign:",
                 "-s", "-k", password, keychain)
             run("security", "list-keychains", "-d", "user", "-s", keychain, *previous)
@@ -170,7 +188,9 @@ def signing():
             entitlements_path.write_bytes(plistlib.dumps(entitlements))
             entitlements_path.chmod(0o600)
             run("plutil", "-lint", str(entitlements_path))
-            environment = dict(os.environ, APPLE_API_KEY_PATH=str(directory / "api.p8"))
+            environment = dict(os.environ)
+            if notarization:
+                environment["APPLE_API_KEY_PATH"] = str(directory / "api.p8")
             environment.pop("APPLE_CERTIFICATE", None)
             environment.pop("APPLE_CERTIFICATE_PASSWORD", None)
             config = {"signingIdentity": matches[0], "hardenedRuntime": True,
@@ -268,3 +288,9 @@ def build(target):
             collect(target)
     finally:
         config_path.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    with signing(notarization=False) as (_, _, _, certificate, keychain):
+        probe_signing_identity(keychain, certificate)
+    print("Developer ID signing and verification succeeded in the temporary keychain")
