@@ -1,5 +1,9 @@
 # Deployment Release Notes
 
+## [0.9.9]
+
+- Build and verify the Windows x64 NSIS installer (`OpenParrotAI-<version>-x86_64-pc-windows-gnu.exe`) directly on Linux with automated DLL dependency and Authenticode signature checks.
+
 ## [0.9.8]
 
 - Check that the release runner can sign macOS code before building the installers.

@@ -19,7 +19,7 @@ class ReleaseTests(unittest.TestCase):
             metadata={"repository":"OpenParrotAi/openparrot-apps","version":"0.9.0","supportedApiContracts":[1]}
             (root/'release.json').write_text(json.dumps(metadata))
             names=(
-                'OpenParrotAI-0.9.0-x86_64-pc-windows-msvc.exe',
+                'OpenParrotAI-0.9.0-x86_64-pc-windows-gnu.exe',
                 'OpenParrotAI-0.9.0-x86_64-apple-darwin.dmg',
                 'OpenParrotAI-0.9.0-aarch64-apple-darwin.dmg',
                 'OpenParrotAI-0.9.0-x86_64-unknown-linux-gnu.AppImage',

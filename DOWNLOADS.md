@@ -17,8 +17,8 @@ New releases are currently desktop-only. For older releases, check the version's
 Download the package and `SHA256SUMS` from the same version. Compare the package hash with its corresponding entry. On Windows in PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\OpenParrotAI-VERSION-x86_64-pc-windows-msvc.exe'
-Get-AuthenticodeSignature -FilePath 'C:\Downloads\OpenParrotAI-VERSION-x86_64-pc-windows-msvc.exe' | Format-List Status, SignerCertificate, TimeStamperCertificate
+Get-FileHash -Algorithm SHA256 -LiteralPath 'C:\Downloads\OpenParrotAI-VERSION-x86_64-pc-windows-gnu.exe'
+Get-AuthenticodeSignature -FilePath 'C:\Downloads\OpenParrotAI-VERSION-x86_64-pc-windows-gnu.exe' | Format-List Status, SignerCertificate, TimeStamperCertificate
 ```
 
 Replace `VERSION`. For a signed release, the status must be `Valid` and the publisher must match. For a release marked unsigned, expect `NotSigned` and verify the checksum. For a completely downloaded asset set on Linux:
@@ -57,6 +57,6 @@ npm run tauri -- build
 ```
 
 
-For local development, use the unsigned build commands in [README](README.md). Device builds use your own development signing team; see [MOBILE.md](MOBILE.md).
+For local development, use the unsigned build commands in [README](README.md). To build the Windows NSIS `.exe` installer directly on Linux without a Windows installation, follow [Cross-compiling for Windows on Linux](docs/development.md#cross-compiling-for-windows-on-linux). Device builds use your own development signing team; see [MOBILE.md](MOBILE.md).
 
 OpenParrotAI is [MIT licensed](LICENSE), Copyright (c) 2026 Jens Thirmeyer. Third-party licenses remain applicable; keep LICENSE, NOTICE and platform license archives.

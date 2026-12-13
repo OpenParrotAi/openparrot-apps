@@ -22,7 +22,7 @@
     },
     "DOWNLOADS.md": {
       "executable": false,
-      "sha256": "111d894f88a7ba13edc584551b86dd280c246394c5db0f270d162f55c26e4ab4"
+      "sha256": "13f7c128b566b7d639c49a6c6ff77acc8988d4b900bb5b6a04cd782d51771b8d"
     },
     "Gemfile": {
       "executable": false,
@@ -42,15 +42,15 @@
     },
     "README.md": {
       "executable": false,
-      "sha256": "2da8bf1bc2f1391d6482d3e904e832031c0bed6cfb2c3cad57ae5809aa62be28"
+      "sha256": "f1be52d99e9bbf457352bc83b29c4057685deb879abbb150fd2cfde74f795cf4"
     },
     "RELEASE-NOTES-DEPLOYMENT.md": {
       "executable": false,
-      "sha256": "db585c605f276515b5972bbddb2479e2c1c6e7f163472eedffe58ad530aaa63a"
+      "sha256": "d327259bee7be728a4e8f7bde68d3c01aa451654ff5836345e7b97af579d0032"
     },
     "RELEASE-NOTES.md": {
       "executable": false,
-      "sha256": "244c197f62678453154238a9f82214af89fac55f9ffeb7b49697128304fd4461"
+      "sha256": "00485e84b920b7c5046fde3e69f7309aa068968358c069cecfc4355a250453ef"
     },
     "biome.json": {
       "executable": false,
@@ -82,7 +82,7 @@
     },
     "docs/development.md": {
       "executable": false,
-      "sha256": "e2bba2931497ecb79477a9d426c709c62495e09df75cdc54038c6453566db220"
+      "sha256": "dbb60b0152d4cea3331f38269ec645b2d533c51cf0039b908556724d506542f5"
     },
     "docs/ios-release.md": {
       "executable": false,
@@ -146,11 +146,11 @@
     },
     "package-lock.json": {
       "executable": false,
-      "sha256": "55608da73e6746d0a884f753252bb76032f6bf8122d3bbd0544ec7f5be6e0e8c"
+      "sha256": "1bc750d55e4779e76dbf24c45a5112239fd9b53af8654e22cab01d0fe48c24ab"
     },
     "package.json": {
       "executable": false,
-      "sha256": "bafd4221865594f9cbec579907c598f8d903c43881dd3fb2e3a3dbec61b34b71"
+      "sha256": "4ea27724cceed6fd4f0ba18570ded9d0ecbc3834c95b29d108d0e39c336bdab6"
     },
     "public/assets/fonts/Geist/Geist-Bold.ttf": {
       "executable": false,
@@ -190,7 +190,11 @@
     },
     "release.json": {
       "executable": false,
-      "sha256": "f08efdb6bac1e874cb7494d928d05f08c8b892417cfc75d9732f2277fbd03c38"
+      "sha256": "d727d310776b92795bd866b92195a3cc6f4237d49ec79e8671cadc20d2029724"
+    },
+    "scripts/check-windows-cross-toolchain.sh": {
+      "executable": true,
+      "sha256": "7cf0d93d15a203a6024b8a9dd5e123835110b835f12ba958628a0eb5a2863292"
     },
     "scripts/configure-android-ci.py": {
       "executable": false,
@@ -210,7 +214,7 @@
     },
     "scripts/publication/desktop.py": {
       "executable": false,
-      "sha256": "4ca00d2170a10a4016ad11b83fec52586aa7702be03c031857df2cef8272f1cb"
+      "sha256": "32d4c8b5b9a5bbbda5c5928c2e99acd729c8eac42f5cabc4dd3d6336cf8c130f"
     },
     "scripts/publication/github_handoff.py": {
       "executable": false,
@@ -234,11 +238,11 @@
     },
     "scripts/publication/release.py": {
       "executable": false,
-      "sha256": "38b5f6fa7fec144912e36941d726ea2610931249227df7ddf9faa26be3a9701f"
+      "sha256": "28a663290de770573ebc78d9737f52e30ed134f46d418969eefc0cb65a270ceb"
     },
-    "scripts/publication/sign-windows.ps1": {
-      "executable": false,
-      "sha256": "a70284f0a533cef6c189027442521d283801fd6f323a2a342d6ef3493fff1d56"
+    "scripts/publication/sign_windows.py": {
+      "executable": true,
+      "sha256": "376a46e98377c2a78c2d62faaf1702fbcce4d26144f29f7b344ec03a8a63855a"
     },
     "scripts/publication/sync_versions.py": {
       "executable": false,
@@ -290,7 +294,7 @@
     },
     "scripts/publication/tests/test_release.py": {
       "executable": false,
-      "sha256": "c0095df3e2a37cc1fb4c738b68e1d1af3852e21b4dfdcfe785913db7b72828b3"
+      "sha256": "f30be7d4fd0a9de016882a74a3e84481f049d55dedd38d6c4b660669bb26a696"
     },
     "scripts/publication/tests/test_rust_security_lock.py": {
       "executable": false,
@@ -298,11 +302,11 @@
     },
     "scripts/publication/tests/test_windows_signing_policy.py": {
       "executable": false,
-      "sha256": "20d2e1d7ec43514cba337b150e6ba7165f867a636c2fa4a7eb4d9ef4bd80292e"
+      "sha256": "c347697daf8945ea33d29930e9584cce5499560a99c4dd804249e0864b9a21a3"
     },
-    "scripts/publication/tests/windows-artifact-action.Tests.ps1": {
-      "executable": false,
-      "sha256": "a4ca1761391b0548d35903698a8f8a6b15053f8cecde8ffb66acbffff3d1b7b5"
+    "scripts/publication/windows_cross.py": {
+      "executable": true,
+      "sha256": "cddc9b6493f4376d4d0b47125c8328b2ffe54a46596deba95f0baee66b71f3ee"
     },
     "scripts/record-android-build.py": {
       "executable": false,
@@ -332,13 +336,17 @@
       "executable": false,
       "sha256": "a0a21e623f1698f2e9902f06b26f153650eae0eb8266207549f7b9ee93f80a7d"
     },
+    "src-tauri/.cargo/config.toml": {
+      "executable": false,
+      "sha256": "6a084fc47cea7f7284d2c4d25b1515ede8c809f9fe9fa4f61e48f743d1b87d6f"
+    },
     "src-tauri/Cargo.lock": {
       "executable": false,
-      "sha256": "8bd74d72ca537c8ab840fd3aa356e56f3513ac04692ee26045bf0ec9aa0a80fd"
+      "sha256": "255c4d24bbf7090ba2d3d93ecd2a950213ae2949edbea849e3ed0f2f6e208182"
     },
     "src-tauri/Cargo.toml": {
       "executable": false,
-      "sha256": "1149caff4cdb4066aa70f2bf61c21fb5afe4bbae83d54a8b75bd5ca0120966b7"
+      "sha256": "e58f98a6a63124a6909a3ab77f4df44d6a6df58b4c06cd7c9e1d5ad0e28ec37e"
     },
     "src-tauri/Entitlements.plist": {
       "executable": false,
@@ -550,7 +558,7 @@
     },
     "src-tauri/crates/openparrot-core/Cargo.toml": {
       "executable": false,
-      "sha256": "772a00ce1d7492ad4265aebff63c6e61f644a3f61eb0dd414b483e03d6e7d840"
+      "sha256": "fc9c981476ac4361949da913b935d9db29ed4947c90468cd1f5575a6e8011cba"
     },
     "src-tauri/crates/openparrot-core/src/client.rs": {
       "executable": false,
@@ -626,7 +634,7 @@
     },
     "src-tauri/gen/android/app/build.gradle.kts": {
       "executable": false,
-      "sha256": "8b66c9e2220aa3615ac5d00645b599dc62bf39992630730aa9c19556451ad616"
+      "sha256": "b566879a4637c789fb4a87299c62bcf50e01ce940cd2a70f90f004e12449493a"
     },
     "src-tauri/gen/android/app/proguard-rules.pro": {
       "executable": false,
@@ -890,7 +898,7 @@
     },
     "src-tauri/gen/apple/openparrotai-tauri_iOS/Info.plist": {
       "executable": false,
-      "sha256": "1b6b60af87ca46ce6a6e5f69f38f2bf8442a1d794f974fae9cef35f3248f52e5"
+      "sha256": "87359fa79954c2f94c11d13dfdc4b7125dd4acbcf3919985dde8ec469dd8eca1"
     },
     "src-tauri/gen/apple/openparrotai-tauri_iOS/openparrotai-tauri_iOS.entitlements": {
       "executable": false,
@@ -898,7 +906,7 @@
     },
     "src-tauri/gen/apple/project.yml": {
       "executable": false,
-      "sha256": "24f20b9616ca6dfe2c8cc94964053667b8f8898147a8fb5ae35f3c3be5747095"
+      "sha256": "aa2a96fda84208e96c48caf5a2855d16860bde26a63c48a7bba7f3685fa9b649"
     },
     "src-tauri/gen/schemas/acl-manifests.json": {
       "executable": false,
@@ -1226,15 +1234,15 @@
     },
     "src-tauri/tauri.android.conf.json": {
       "executable": false,
-      "sha256": "63ba2799e945c40c538b4d57066f88303f33be2183e2718df693c373f1ba0fcc"
+      "sha256": "4b78748ea492d38fac135497592e80a8a0518f43ed25ef343ac214945160b7f7"
     },
     "src-tauri/tauri.conf.json": {
       "executable": false,
-      "sha256": "75a8a4ff791da4a5de81f0e9c865f6ebaa46b2a88fda0ed868be81ff0d2b89b5"
+      "sha256": "f292debe5b75452dcbeb2a3b45c65a4e83e0ee16f52c2e8adc51d7cdfa74e2da"
     },
     "src-tauri/tauri.ios.conf.json": {
       "executable": false,
-      "sha256": "1758991b0124e5f800e4c114e1d67c0558165c91f0535bb0e04bbf6d1ecd0f16"
+      "sha256": "2e554d78689f6d65ade7386d08d58320efed8b627ed391d4db0913ed34bc1bb2"
     },
     "src-tauri/tauri.linux.conf.json": {
       "executable": false,
@@ -2150,7 +2158,7 @@
     },
     "third-party/README.md": {
       "executable": false,
-      "sha256": "6ddf1ef51080c145a7c32774ad78f6f010c4c65ae7c03be2bd94683a8ad3f7b3"
+      "sha256": "537616b4d17d56961a241a19725fe086ae72a9854b63c703923f3b83bdaa2043"
     },
     "third-party/Roboto-3.014/LICENSE": {
       "executable": false,
@@ -2178,7 +2186,7 @@
     },
     "third-party/assets.json": {
       "executable": false,
-      "sha256": "0c3f6ca0009d95869627f5fbf1c24df055c27ea51712e7a612285b054b3f5d99"
+      "sha256": "8be4bf88c7b425f4e3ff680e531a013a8323f03fdd8b7e400e290a9f20685a80"
     },
     "third-party/block2-0.6.2/LICENSE": {
       "executable": false,
@@ -2248,6 +2256,14 @@
       "executable": false,
       "sha256": "797acc7d7ec3bdcad25c0815b11477206b89c27a02ba862740c67104052b4a71"
     },
+    "third-party/gcc-runtime-library-exception-3.1/LICENSE": {
+      "executable": false,
+      "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+    },
+    "third-party/gcc-runtime-library-exception-3.1/SOURCE.json": {
+      "executable": false,
+      "sha256": "bc631a569cc4b69b8043209f8165861b3a2c8680b93d6959a27ec991020aa9c9"
+    },
     "third-party/hash.js-1.1.7/LICENSE": {
       "executable": false,
       "sha256": "f6ea0899d4a65578f4be7e01b61fa2ffb08268ca06571f4f53d8a82025179982"
@@ -2296,6 +2312,14 @@
       "executable": false,
       "sha256": "8d7a5acf8916d85eccbc71d27bf4390b7068b4a6a3558eab29f6b297daaa1cf6"
     },
+    "third-party/mingw-w64-runtime-11.0.1/LICENSE": {
+      "executable": false,
+      "sha256": "e9b2dc02451ea29092a1f25fa0f3c07207ed421f1807dffb0c4e6dce69dee7bd"
+    },
+    "third-party/mingw-w64-runtime-11.0.1/SOURCE.json": {
+      "executable": false,
+      "sha256": "7bd9c17e997ef067041ba765feb8bf3d509a80c24dc4c9a3e932450f85d21413"
+    },
     "third-party/ndk-0.9.0/LICENSE": {
       "executable": false,
       "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
@@ -2319,6 +2343,22 @@
     "third-party/ndk-sys-0.6.0+11769913/SOURCE.json": {
       "executable": false,
       "sha256": "31106c1a3310f7dc273272df36d122717e4cdece63d6d6feb042e9348be3b7ae"
+    },
+    "third-party/nsis-3.10/LICENSE": {
+      "executable": false,
+      "sha256": "aaea37916164501f5f5ebb93b1bf8b0927255a9f5fa6fb1af3a282e814343069"
+    },
+    "third-party/nsis-3.10/SOURCE.json": {
+      "executable": false,
+      "sha256": "23278ffefb9da9c12b6aeddaba7f2ef63f52537d09a5995cb937b60d8478fa63"
+    },
+    "third-party/nsis_tauri_utils-0.5.3/LICENSE": {
+      "executable": false,
+      "sha256": "1c1020fa10a6bf318717e82c911bcc54ebdfb9bb280460ae332bcb2f82f57fbe"
+    },
+    "third-party/nsis_tauri_utils-0.5.3/SOURCE.json": {
+      "executable": false,
+      "sha256": "2e8db15a13b80f1cd6e49528d5bf970f8310953f40a314f3100f497c385bf9e2"
     },
     "third-party/objc2-0.6.4/LICENSE": {
       "executable": false,
@@ -2478,7 +2518,7 @@
     },
     "third-party/pdf-runtime-roboto/generated/manifest.json": {
       "executable": false,
-      "sha256": "b2531546b0ba728335cb77ce86a7b6d10291904a760b8c62714026d42711db61"
+      "sha256": "c804195385f85029b92a6e5f2a99d46f029af1185c6fc32e9d70f7c7fa59f3dd"
     },
     "third-party/pdf-runtime-roboto/generated/runtime.d.mts": {
       "executable": false,

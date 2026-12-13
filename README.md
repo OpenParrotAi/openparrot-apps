@@ -132,7 +132,7 @@ Fish:
 npm run tauri -- build --bundles deb
 ```
 
-The package is written below `src-tauri/target/release/bundle/deb/`. Local desktop builds need no release signing keys. Running only `npm run dev` in a browser uses local fixtures; it is a UI preview. Tauri uses the native backend connection. See [development and checks](docs/development.md) for other platforms and [mobile builds](MOBILE.md) for Android/iOS.
+The package is written below `src-tauri/target/release/bundle/deb/`. Local desktop builds need no release signing keys. You can also cross-compile the Windows NSIS `.exe` installer directly on Ubuntu without a Windows installation; see [development and checks](docs/development.md#cross-compiling-for-windows-on-linux) for step-by-step instructions, other platforms and [mobile builds](MOBILE.md) for Android/iOS. Running only `npm run dev` in a browser uses local fixtures; it is a UI preview. Tauri uses the native backend connection.
 
 ## Documentation
 

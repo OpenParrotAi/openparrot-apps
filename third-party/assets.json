@@ -28,5 +28,29 @@
     "version": "3.000",
     "license": "OFL-1.1",
     "notice_review": "complete"
+  },
+  {
+    "name": "nsis_tauri_utils",
+    "version": "0.5.3",
+    "license": "MIT OR Apache-2.0",
+    "notice_review": "complete"
+  },
+  {
+    "name": "nsis",
+    "version": "3.10",
+    "license": "Zlib",
+    "notice_review": "complete"
+  },
+  {
+    "name": "mingw-w64-runtime",
+    "version": "11.0.1",
+    "license": "ZPL-2.1 AND MIT AND BSD-3-Clause-Clear",
+    "notice_review": "complete"
+  },
+  {
+    "name": "gcc-runtime-library-exception",
+    "version": "3.1",
+    "license": "GCC-exception-3.1",
+    "notice_review": "complete"
   }
 ]

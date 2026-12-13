@@ -24,7 +24,7 @@
   "bundle": {
     "iOS": {
       "template": "ios-project.yml.hbs",
-      "bundleVersion": "2100008"
+      "bundleVersion": "2100009"
     },
     "shortDescription": "OpenParrotAI mobile workspace",
     "longDescription": "Secure mobile workspace for OpenParrotAI chats, tasks, workspaces, jobs, and notifications."

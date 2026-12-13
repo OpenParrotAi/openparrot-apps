@@ -180,7 +180,7 @@ def valid_catalog_entry(value):
 
 def product_downloads(version, *, include_mobile=True):
     downloads = {
-        "windows-x86_64": f"OpenParrotAI-{version}-x86_64-pc-windows-msvc.exe",
+        "windows-x86_64": f"OpenParrotAI-{version}-x86_64-pc-windows-gnu.exe",
         "macos-x86_64": f"OpenParrotAI-{version}-x86_64-apple-darwin.dmg",
         "macos-aarch64": f"OpenParrotAI-{version}-aarch64-apple-darwin.dmg",
         "linux-x86_64-appimage": f"OpenParrotAI-{version}-x86_64-unknown-linux-gnu.AppImage",

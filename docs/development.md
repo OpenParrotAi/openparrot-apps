@@ -4,7 +4,7 @@ For the Ubuntu quickstart, see the [README](../README.md). The instructions belo
 
 ## Development
 
-Before starting, install Git, Node.js 24.15.0+ (Node 24), stable Rust through rustup and platform tools. macOS needs Xcode with Command Line Tools; Windows needs Visual Studio C++ Build Tools, Windows SDK and WebView2. Ubuntu needs `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf` and `libsecret-1-dev`. Local desktop builds need no release signing keys. For device builds, see [mobile development](../MOBILE.md).
+Before starting, install Git, Node.js 24.15.0+ (Node 24), stable Rust through rustup and platform tools. macOS needs Xcode with Command Line Tools. Ubuntu needs `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf` and `libsecret-1-dev`, and can also cross-compile Windows x64 NSIS installers directly using MinGW-w64 (`x86_64-pc-windows-gnu`), `nsis` and `osslsigncode` without requiring a Windows computer or virtual machine. Local desktop builds need no release signing keys. For device builds, see [mobile development](../MOBILE.md).
 
 If `rustup target add` reports `toolchain 'system' does not support components`, your active toolchain is a custom/system installation. On macOS, install the rustup-managed stable toolchain and select its proxies for the current terminal before running Cargo or Tauri. The locked dependencies require Rust 1.90 or newer; the older 1.88 toolchain is insufficient. These commands leave the global default unchanged.
 
@@ -105,6 +105,71 @@ npm run tauri -- build --debug --no-bundle
 ```
 
 See [MOBILE.md](../MOBILE.md) for mobile setup, architecture, build commands, known limitations, and native release validation status.
+
+## Cross-compiling for Windows on Linux
+
+You can build a complete Windows x64 NSIS `.exe` installer directly on Ubuntu 24.04 (or Debian-compatible Linux) without a Windows machine or license. The build uses the open-source MinGW-w64 toolchain (`x86_64-pc-windows-gnu`), `makensis`, and `osslsigncode`.
+
+1. Install the Linux cross-compilation tools and add the Rust Windows GNU target:
+
+```bash
+sudo apt update
+sudo apt install binutils-mingw-w64-x86-64 gcc-mingw-w64-x86-64-win32 \
+  g++-mingw-w64-x86-64-win32 nsis osslsigncode
+rustup target add x86_64-pc-windows-gnu
+```
+
+Fish:
+
+```fish
+sudo apt update
+sudo apt install binutils-mingw-w64-x86-64 gcc-mingw-w64-x86-64-win32 \
+  g++-mingw-w64-x86-64-win32 nsis osslsigncode
+rustup target add x86_64-pc-windows-gnu
+```
+
+2. Verify the toolchain and cache the checksum-pinned Tauri NSIS helper plugin (`nsis_tauri_utils.dll` v0.5.3):
+
+```bash
+bash scripts/check-windows-cross-toolchain.sh --download-nsis-plugin
+```
+
+Fish:
+
+```fish
+bash scripts/check-windows-cross-toolchain.sh --download-nsis-plugin
+```
+
+3. Install dependencies, run the frontend checks and production PDF proof, collect desktop license notices, and package the Windows NSIS installer:
+
+```bash
+npm ci
+npm run check
+python3 -B scripts/publication/pdf_runtime.py --distribution
+python3 scripts/publication/notices.py apps --desktop
+python3 scripts/publication/desktop.py prepare --target x86_64-pc-windows-gnu
+npm run tauri -- build --target x86_64-pc-windows-gnu --bundles nsis --config src-tauri/tauri.release.conf.json
+python3 scripts/publication/desktop.py collect --target x86_64-pc-windows-gnu
+```
+
+Fish:
+
+```fish
+npm ci
+npm run check
+python3 -B scripts/publication/pdf_runtime.py --distribution
+python3 scripts/publication/notices.py apps --desktop
+python3 scripts/publication/desktop.py prepare --target x86_64-pc-windows-gnu
+npm run tauri -- build --target x86_64-pc-windows-gnu --bundles nsis --config src-tauri/tauri.release.conf.json
+python3 scripts/publication/desktop.py collect --target x86_64-pc-windows-gnu
+```
+
+The verified installer is copied to `release-assets/OpenParrotAI-<version>-x86_64-pc-windows-gnu.exe` alongside `third-party-licenses-x86_64-pc-windows-gnu.tar.gz`.
+
+During `collect`, `desktop.py` automatically verifies:
+- **PE DLL imports (`x86_64-w64-mingw32-objdump -p`)**: confirms that `openparrotai-tauri.exe` links `libgcc` statically and imports only allowlisted Windows system DLLs plus the bundled `WebView2Loader.dll` (rejecting external MinGW runtime DLLs such as `libgcc_s_seh-1.dll` or `libwinpthread-1.dll`).
+- **Authenticode policy (`osslsigncode verify`)**: enforces `NotSigned` (zero embedded PE certificate table) when `windowsSigning` in `release.json` is `"unsigned"`, or cryptographic Authenticode validity (`Valid`) when `"signed"`.
+- **WebView2 runtime**: the NSIS installer uses `downloadBootstrapper`, reusing the WebView2 runtime preinstalled on Windows 10 and Windows 11 and downloading Microsoft's bootstrapper on the target computer only if WebView2 is absent. Native Windows/WebView2 runtime testing remains a separate check on a Windows test device.
 
 Frontend tests run with Vitest. The separate E2E tooling compatibility checks use Node’s test runner (`npm run check --prefix e2e`); they test file search and cancellation without starting a device session.
 

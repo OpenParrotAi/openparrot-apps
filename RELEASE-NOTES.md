@@ -1,5 +1,9 @@
 # Release Notes
 
+## [0.9.9]
+
+- Cross-compile Windows x64 NSIS installers (`x86_64-pc-windows-gnu`) on Linux with MinGW-w64, verify allowlisted PE DLL imports and Authenticode signatures with `osslsigncode`, and include MinGW-w64, GCC runtime exception, and NSIS third-party notices.
+
 ## [0.9.8]
 
 - Check Developer ID signing on a freshly compiled macOS executable and classify signing failures without exposing keychain paths or credentials.

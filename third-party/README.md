@@ -7,6 +7,10 @@ been inventoried and all required copyright and license notices are present in
 the matching directory.
 
 The bundled font families have their original OFL-1.1 text and upstream provenance.
+For Windows x64 cross-compiled NSIS installers (`x86_64-pc-windows-gnu`), `assets.json`
+also records the statically linked MinGW-w64 runtime notices, the GCC Runtime Library
+Exception 3.1, the NSIS installer stub notices, and the pinned `nsis_tauri_utils`
+helper plugin license.
 The Excalidraw editor and its asset inventory entry have been removed from the
 current distribution. This does not complete any remaining dependency or platform
 reviews, and no other review status was changed.
