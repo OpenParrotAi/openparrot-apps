@@ -1,10 +1,20 @@
 # Development and local checks
 
-For the Ubuntu quickstart, see the [README](../README.md). The instructions below cover additional platforms, toolchain recovery and checks.
-
 ## Development
 
-Before starting, install Git, Node.js 24.15.0+ (Node 24), stable Rust through rustup and platform tools. macOS needs Xcode with Command Line Tools. Ubuntu needs `libwebkit2gtk-4.1-dev`, `libappindicator3-dev`, `librsvg2-dev`, `patchelf` and `libsecret-1-dev`, and can also cross-compile Windows x64 NSIS installers directly using MinGW-w64 (`x86_64-pc-windows-gnu`), `nsis` and `osslsigncode` without requiring a Windows computer or virtual machine. Local desktop builds need no release signing keys. For device builds, see [mobile development](../MOBILE.md).
+Install Git, Node.js 24.15.0 or newer within Node 24, and a rustup-managed Rust toolchain at version 1.90 or newer. Verify the toolchain with `node --version`, `rustc --version` and `cargo --version`.
+
+- **macOS** requires Xcode with Command Line Tools.
+- **Windows** requires Microsoft C++ Build Tools, the Windows SDK and WebView2. See [Tauri's Windows prerequisites](https://v2.tauri.app/start/prerequisites/#windows).
+- **Linux** requires native dependencies. On Ubuntu 24.04, install them with the commands below. For other distributions, see [Tauri's Linux prerequisites](https://v2.tauri.app/start/prerequisites/#linux) and install the development package for `libsecret` as well.
+
+```sh
+sudo apt update
+sudo apt install git build-essential curl wget file pkg-config libssl-dev \
+  libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libsecret-1-dev
+```
+
+Local desktop builds need no release signing keys. For Android and iOS, see [mobile development](../MOBILE.md).
 
 If `rustup target add` reports `toolchain 'system' does not support components`, your active toolchain is a custom/system installation. On macOS, install the rustup-managed stable toolchain and select its proxies for the current terminal before running Cargo or Tauri. The locked dependencies require Rust 1.90 or newer; the older 1.88 toolchain is insufficient. These commands leave the global default unchanged.
 
@@ -40,7 +50,11 @@ For signed macOS packages, the signing helper decodes provisioning profiles in i
 
 For an iPhone or iPad test device, follow [Build iOS and install it on a test device](../MOBILE.md#build-ios-and-install-it-on-a-test-device).
 
+Clone the repository, install dependencies and start the app:
+
 ```bash
+git clone https://github.com/OpenParrotAi/openparrot-apps.git
+cd openparrot-apps
 npm ci
 npm run check
 npm run tauri -- dev
@@ -49,16 +63,31 @@ npm run tauri -- dev
 Fish:
 
 ```fish
+git clone https://github.com/OpenParrotAi/openparrot-apps.git
+cd openparrot-apps
 npm ci
 npm run check
 npm run tauri -- dev
 ```
 
-Running `npm run dev` in a regular browser activates explicit local fixtures. Running inside Tauri always uses the native IPC adapter. Components never invoke Tauri directly; all calls pass through `src/lib/ipc.ts` and can be replaced with `createMockApi` in tests.
+Tauri starts the frontend development server automatically. [Connect the development app to your backend](../DOWNLOADS.md#connect-to-a-backend). Running `npm run dev` in a regular browser activates explicit local fixtures. Running inside Tauri always uses the native IPC adapter. Components never invoke Tauri directly; all calls pass through `src/lib/ipc.ts` and can be replaced with `createMockApi` in tests.
 
 Dependencies in the app and `e2e` are pinned to exact versions; their `.npmrc` files also set `save-exact=true`. Use `npm ci` to reproduce each lockfile. `npm run lint` uses Biome 2.6.3, while TypeScript 7 performs type checking during the build. Formatting and import sorting are disabled. The migrated rules preserve the previous errors and warnings where Biome has equivalents; effect-dependency checks remain warnings. Experimental React Compiler diagnostics are additional warnings, not build blockers. Biome does not fully reproduce the former ESLint rules for invalid regular expressions, unexpected multiline expressions and triple-slash references; the TypeScript build remains required. Test-local component definitions and intentional empty test callbacks are excluded from the corresponding Biome factory/empty-block checks.
 
 The mobile test tools keep Appium 3.9.0 and override its `@appium/support` glob dependency to 14.0.2 and `readdir-glob`'s minimatch dependency to 11.0.8. These overrides address [canceled traversal continuing in the background](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) and [excessive pattern preprocessing](https://github.com/advisories/GHSA-g3hv-75wg-m249). Keep them until upstream dependencies select patched versions. After changing them, run `npm ci --prefix e2e --ignore-scripts`, `npm run check --prefix e2e` and `npm audit --prefix e2e --audit-level=high`. The checks cover Appium file matching, archive exclusions, traversal cancellation and bounded pattern preprocessing without launching a mobile device. Run these Node tests separately from the frontend Vitest suite; `npm run check` does not include them.
+
+### Build desktop packages
+
+Stop the development app and run the command for your platform:
+
+| Platform | Command |
+| --- | --- |
+| Linux (DEB) | `npm run tauri -- build --bundles deb` |
+| Linux (AppImage) | `npm run tauri -- build --bundles appimage` |
+| macOS (DMG) | `npm run tauri -- build --bundles dmg` |
+| Windows (NSIS installer) | `npm run tauri -- build --bundles nsis` |
+
+Find the packages under `src-tauri/target/release/bundle/`. To build the Windows installer on Linux, follow the [cross-compilation guide below](#cross-compiling-for-windows-on-linux).
 
 ## Checks
 
