@@ -1,5 +1,10 @@
 # Release Notes
 
+## [0.9.10]
+
+- Read staged release attachments in a single request so release handoff succeeds without duplicate attachment pagination errors.
+- Includes the Linux-hosted Windows x64 NSIS cross-compilation (`x86_64-pc-windows-gnu`), PE DLL import verification, and third-party notice updates from 0.9.9.
+
 ## [0.9.9]
 
 - Cross-compile Windows x64 NSIS installers (`x86_64-pc-windows-gnu`) on Linux with MinGW-w64, verify allowlisted PE DLL imports and Authenticode signatures with `osslsigncode`, and include MinGW-w64, GCC runtime exception, and NSIS third-party notices.

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "OpenParrotAi/openparrot-apps",
-  "version": "0.9.9",
-  "mobile_build": 2100009,
+  "version": "0.9.10",
+  "mobile_build": 2100010,
   "supportedApiContracts": [
     2
   ],

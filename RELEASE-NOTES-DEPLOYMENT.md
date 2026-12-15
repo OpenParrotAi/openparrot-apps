@@ -1,5 +1,10 @@
 # Deployment Release Notes
 
+## [0.9.10]
+
+- Fixed a release attachment lookup error when preparing verified installers for publication.
+- Includes the Linux-built Windows x64 NSIS installer (`OpenParrotAI-<version>-x86_64-pc-windows-gnu.exe`) and automated verification checks from 0.9.9.
+
 ## [0.9.9]
 
 - Build and verify the Windows x64 NSIS installer (`OpenParrotAI-<version>-x86_64-pc-windows-gnu.exe`) directly on Linux with automated DLL dependency and Authenticode signature checks.
